@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>川渝滇 · 医疗信息化采购观察</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#15343f;font:14px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main,header>div{width:min(1320px,94%);margin:auto}
+header{background:#123440;color:white;border-top:4px solid #2fc1ac;padding:25px 0 31px}header>div,.flex,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3vw,30px);letter-spacing:.02em;margin:3px 0}h2{font-size:18px;margin:0}p{margin:6px 0}header a{color:#cdf0eb}header small{color:#bcd4d7}small,.sub{display:block;color:#58717b;font-size:12px}
+a{color:#006f73;text-underline-offset:3px}nav{gap:18px;font-size:13px}section,details{background:white;border:1px solid #dbe4e7;border-radius:12px;margin:15px 0}section{padding:18px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-15px}.metrics>div{border-radius:11px;background:white;border:1px solid #dbe4e7;padding:14px 19px}strong{display:block;font-size:28px;line-height:1.45;letter-spacing:-.02em;color:#103e46}strong span{font-size:14px;font-weight:500}
+details{padding:11px 17px;font-size:13px}summary{cursor:pointer}summary b{color:#007568}#sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:10px 0}
+button,select,input{border:1px solid #cbd9de;background:white;font:inherit;color:inherit;min-height:39px;padding:6px 12px;border-radius:7px;max-width:100%}button,select{cursor:pointer}
+button:hover,a:hover{color:#00857c}button.on,.primary{background:#096f68;color:white;border-color:#096f68}
+#regions,.controls{display:flex;gap:8px;flex-wrap:wrap}.controls{margin:15px 0}.controls input{flex:2 1 245px}.controls select{flex:1 1 110px;min-width:0}
+#list{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:13px 10px;border-bottom:1px solid #e3eaed;vertical-align:top}th{background:#f2f6f7;white-space:nowrap;font-weight:600;color:#536870}td:first-child{min-width:240px;width:38%}td:nth-child(2){width:21%}td:nth-child(n+3){white-space:nowrap}td b{font-size:14px}tr:hover{background:#f8fbfb}
+label{display:inline-block;font-size:12px;color:#175d68;background:#e9f3f6;border-radius:4px;padding:1px 6px;margin:4px 5px 0 0}.warn{color:#944808;background:#fff3e1}.ok{color:#006957;background:#dff4ee}footer{padding:18px 0 32px;font-size:12px;color:#506871}.sub{margin-top:4px}button:disabled{opacity:.4;cursor:auto}#pages{margin-top:17px}
+@media(max-width:820px){.metrics{grid-template-columns:repeat(2,1fr);gap:7px}.metrics>div{padding:12px}strong{font-size:23px}section{padding:12px}nav{gap:12px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0;gap:7px;border-bottom:1px solid #dbe4e7}td{padding:0;border:0;white-space:normal!important}td:first-child,td:nth-child(2){grid-column:1/-1;width:auto;min-width:0}td:nth-child(n+3):before{display:block;content:attr(data);font-size:11px;color:#607785}td:nth-child(2) small{display:inline;margin-left:5px}#regions button{padding:5px 8px;font-size:13px}.controls select{flex-basis:42%}}
+</style>
+<header><div><div><small>四川　/　重庆　/　云南　 ·　公共采购跟踪</small><h1>医疗信息化采购观察</h1><small id="time">正在读取数据…</small></div><nav>
+<a href="data/monitor.sqlite" download>SQLite 数据库 ↓</a><a href="data/benchmark.csv">周期样本 ↓</a><a href="https://github.com/buyler1217-star/med-procurement-monitor">GitHub ↗</a></nav></div></header>
+<main>
+<div class="metrics" id="stats"></div>
+<details><summary id="coverage">数据范围与来源</summary><div id="sources"></div>
+<p>按公开时间筛选，四川取 cgtb.cn 索引并链接官方公告，重庆按市政府采购网分项，云南历史为公开转载人工摘录，自动扫描仅覆盖省网首页，可能漏项。转载日可能晚于原始公开日。扫描成功也不代表全量。</p>
+<p>同单位同名合并，按最近披露筛选，首次披露用于计算周期。仅匹配同单位、同名、非重招的首见采购公告。未匹配可能因改名、拆包或数据缺漏。意向预算可能包含设备和多年服务，不能直接视为可投标金额。标记待核的重叠或混合包不计入预算合计。</p></details>
+<details><summary><b>从意向到正式公告要多久？</b>　四川历史样本中位数 64 天，运维与技术服务 53 天</summary>
+<p>2026 年 4—8 月四川 444 条候选意向，跟踪至 12 月 24 日，严格名称匹配 287 条。中间一半为 41—92.5 天，157 条未匹配未计入。按项目名分类的运维与技术服务匹配 47 条。仅作历史参照。</p>
+<p>按<a href="https://www.mof.gov.cn/zcsjtsgb/gfxwj/202003/t20200302_3583764.htm">财库〔2020〕10号</a>，适用项目原则上提前至少 30 日公开，有例外。正式公告日与开标日是两个节点。短间隔需要回查原公告与是否有更早意向。</p></details>
+<section>
+<div class="flex"><div id="regions"></div><button id="csv" class="primary">导出筛选结果 ↓</button></div>
+<div class="controls">
+<input id="q" type="search" placeholder="搜索机构、项目、区县、医共体、HIS…" aria-label="关键词">
+<select id="tag" aria-label="方向"><option value="">全部方向</option></select>
+<select id="month" aria-label="意向月"><option value="">全部意向月</option></select>
+<select id="plan" aria-label="预计月"><option value="">全部预计月</option></select>
+<select id="state" aria-label="进度"><option value="">全部进度</option><option value="waiting">未匹配公告</option><option value="seen">已匹配公告</option><option value="week">近 7 天披露</option><option value="recent">近 7 天转公告</option><option value="check">需复核</option></select>
+<select id="sort" aria-label="排序"><option value="new">最新披露优先</option><option value="money">预算从高到低</option><option value="early">等待最久优先</option><option value="post">正式公告最新</option></select>
+<button id="reset">重置</button></div>
+<div id="list"></div><div id="pages" class="flex"></div></section>
+<footer>公开采购数据整理 · 非政府网站。项目资质、预算、采购时间及招标状态以采购人和政府采购平台原文为准。<br>
+<a href="https://www.ccgp-sichuan.gov.cn/">四川政府采购网</a>　<a href="https://www.ccgp-chongqing.gov.cn/">重庆市政府采购网</a>　<a href="http://www.yngp.com/page/procurement/purchaseList.html">云南省政府采购网</a>　<a href="data/projects.json">项目 JSON</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
+const fmt=n=>n==null?'待核':n.toLocaleString('zh-CN',{maximumFractionDigits:4}),link=(url,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(t)+'</a>'
+let all=[],rows=[],area='全部',page=1,per=20,asof
+const age=d=>Math.round((Date.parse(asof)-Date.parse(d))/86400000)
+function render(reset=true){
+if(reset)page=1
+let val=k=>$(k).value,q=val('q').toLowerCase().trim().split(/\s+/)
+let pool=all.filter(x=>q.every(t=>[x.name,x.city,x.buyer,x.note,x.tag,x.code].join(' ').toLowerCase().includes(t))&&(!val('tag')||val('tag')===x.tag)&&(!val('month')||x.date.startsWith(val('month')))&&(!val('plan')||(x.plan||'未提取')===val('plan'))&&({'':true,seen:x.formal,waiting:!x.formal,week:age(x.date)<7,recent:x.formal&&age(x.formal)<7,check:x.hold||x.source.includes('转载')||!x.amount||x.versions.length||x.days<30})[val('state')])
+$('regions').innerHTML=['全部','四川','重庆','云南'].map(a=>'<button class="'+(a===area?'on':'')+'" data-area="'+a+'">'+a+' '+pool.filter(x=>a==='全部'||x.region===a).length+'</button>').join('')
+rows=pool.filter(x=>area==='全部'||area===x.region)
+rows.sort((a,b)=>({money:(b.amount||0)-(a.amount||0),early:a.first.localeCompare(b.first),post:(b.formal||'').localeCompare(a.formal||''),new:b.date.localeCompare(a.date)})[val('sort')])
+let matched=rows.filter(x=>x.formal).length,known=rows.filter(x=>x.amount&&!x.hold),total=known.reduce((s,x)=>s+x.amount,0)
+$('stats').innerHTML=[['当前筛选',rows.length,'项','同单位同名合并'],['已知意向预算',fmt(+total.toFixed(2)),'万',known.length+' 项计入，未扣除已公告'],['未匹配公告',rows.length-matched,'项','需回查改名或拆包'],['已匹配公告',matched,'项','可查看间隔与公告链接']].map(([k,n,u,d])=>'<div>'+k+'<strong>'+n+' <span>'+u+'</span></strong><small>'+d+'</small></div>').join('')
+$('list').innerHTML=rows.length?'<table><thead><tr>'+['项目 / 方向','采购人','意向预算 · 万','意向 / 预计采购','正式公告','来源'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.slice((page-1)*per,page*per).map(x=>'<tr><td><b>'+esc(x.name)+'</b><br><label>'+esc(x.tag)+'</label>'+(x.hold?'<label class="warn">暂不计额</label>':'')+(x.note?'<div class="sub">'+esc(x.note)+'</div>':'')+'</td><td>'+esc(x.buyer)+'<small>'+esc(x.region)+' · '+esc(x.city)+'</small></td><td data="意向预算 · 万"><b>'+fmt(x.amount)+'</b></td><td data="意向 / 预计采购">'+esc(x.date)+'<small>预计 '+esc(x.plan||'未提取')+'</small></td><td data="正式公告">'+(x.formal?link(x.link,x.formal)+'<br><label class="'+(x.days<30?'warn':'ok')+'">间隔 '+x.days+' 天</label>':'未匹配<small>已过 '+age(x.first)+' 天</small>')+'</td><td data="来源">'+link(x.url,x.source.includes('转载')?'转载待核':'意向原文')+(x.ref?' · '+link(x.ref,'索引'):'')+x.versions.map(v=>'<small>'+link(v.url,'旧版 '+v.date)+'</small>').join('')+'</td></tr>').join('')+'</tbody></table>':'<p>没有符合条件的记录，可切换地区或重置筛选。</p>'
+let count=Math.max(1,Math.ceil(rows.length/per))
+$('pages').innerHTML='<button '+(page<=1?'disabled':'')+' data-step="-1">上一页</button><small>第 '+page+' / '+count+' 页　共 '+rows.length+' 项</small><button '+(page>=count?'disabled':'')+' data-step="1">下一页</button>'
+}
+function start(d){
+all=d.items;asof=d.updated.slice(0,10)
+$('time').textContent='自 2026-11-01 起收录　·　最近生成 '+d.updated+' 北京时间'
+$('coverage').innerHTML='<b>数据范围与来源</b>　四川索引 / 重庆市级平台 / 云南部分收录'+(Object.values(d.status).some(x=>x.state.includes('异常'))?'　⚠ 部分扫描异常':'')
+$('sources').innerHTML=Object.entries(d.status).map(([k,v])=>'<div>'+esc(k)+' · '+esc(v.state)+'<small>最近成功 '+esc(v.success||'暂无自动记录')+'</small></div>').join('')
+for(let k of ['month','plan','tag']){
+let opt=[...new Set(all.map(x=>k==='month'?x.date.slice(0,7):x[k]||'未提取'))].sort()
+for(let t of opt)$(k).add(new Option(({month:'意向 ',plan:'预计 ',tag:''})[k]+t,t))
+}
+render()
+}
+$('regions').onclick=e=>{if(e.target.dataset.area){area=e.target.dataset.area;render()}}
+$('pages').onclick=e=>{if(e.target.dataset.step){page+=Number(e.target.dataset.step);render(false);$('regions').scrollIntoView()}}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=()=>render())
+$('reset').onclick=()=>{document.querySelectorAll('select').forEach(e=>e.selectedIndex=0);$('q').value='';area='全部';render()}
+$('csv').onclick=()=>{
+let a=[['地区','市县','单位','项目','方向','预算万元','暂不计额','意向日','预计月','首次意向','公告日','间隔天','来源','链接','公告链接','备注'],...rows.map(x=>[x.region,x.city,x.buyer,x.name,x.tag,x.amount,x.hold?'是':'',x.date,x.plan,x.first,x.formal,x.days,x.source,x.url,x.link,x.note])]
+let csv=a.map(r=>r.map(v=>'"'+String(v??'').replace(/^\s*[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n'),l=document.createElement('a')
+l.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));l.download='医疗信息化意向-'+asof+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)
+}
+if(window.snapshot)start(window.snapshot);else fetch('./data/projects.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>$('time').textContent='读取失败，请刷新或下载数据。')
+</script></html>

@@ -53,7 +53,7 @@ TAGS=[
 def category(buyer,name,extra=''):
     if not re.search(HEALTH,buyer+name):return ''
     t=name+' '+extra
-    if re.search(r'消防|污水|空调|净化|供氧|楼宇|电梯|冷热水|停车场|后勤物业|手术动力|放射治疗计划|气体管道|空气消毒|物流传输|供水系统|排烟|手术显微|血液透析机|水处理系统|内窥镜系统|腹腔镜系统|实验动物|洗涤服务',name) and not re.search('信息化|信息系统|软件',name):return ''
+    if re.search(r'磁共振|强脉冲光|口腔影像检查|医用气体|气动物流|纯水系统|射线摄影|直线加速器|血管造影|血管介入|变配电|供电系统|内窥镜手术|质子治疗|后勤智能|固定式DR|安防系统|弱电系统|消防|污水|空调|净化|供氧|楼宇|电梯|冷热水|停车场|后勤物业|手术动力|放射治疗计划|气体管道|空气消毒|物流传输|供水系统|排烟|手术显微|血液透析机|水处理系统|内窥镜系统|腹腔镜系统|实验动物|洗涤服务',name) and not re.search('信息化|信息系统|软件',name):return ''
     for tag,p in TAGS:
         if re.search(p,t,re.I):return tag
     return ''
@@ -68,4 +68,25 @@ def cqformal(date):
             if 200<=int(x['noticeType'])<300 and re.search(HEALTH,(x['buyerName'] or '')+x['title']):
                 yield dict(buyer=x['buyerName'] or '',projectName=x['projectName'] or '',title=x['title'],date=x['issueTime'][:10],sourceUrl=CQ+'#/notices/detail/'+x['id'],amount=float(x['projectBudget'])/10000 if x.get('projectBudget') else None)
     raise ValueError('Pagination limit')
+
+
+YN='http://www.yngp.com/'
+def ynlist(kind='9'):
+    for level in [1,2]:
+        data=fetch(YN+'api/firstpage/firstpage.gghtlist.svc',dict(TYPE=kind,LEVEL=level))
+        if not data['data']:raise ValueError('empty feed')
+        yield from data['data']
+def ynrows():
+    for r in ynlist():
+        title=r['BULLETINTITLE']
+        if not re.search(HEALTH,title):continue
+        ident=r['BULLETIN_ID']
+        if not re.fullmatch(r'[\w.-]+',ident):continue
+        url=YN+'viewPurchaseInfo.html?sys_purchaseintention_id='+ident
+        s=fetch(url,raw=True)
+        buyer=title.split('】')[0].strip('【')
+        for i,tr in enumerate(re.findall('<tr.*?</tr>',s,re.S|re.I)):
+            v=[html.unescape(re.sub('<.*?>','',t)).strip() for t in re.findall('<t[dh].*?>(.*?)</t[dh]>',tr,re.S|re.I)]
+            if len(v)<6 or not v[0].isdigit():continue
+            yield dict(id='YN-'+ident+'-'+str(i),region='云南',city=r['DISTRICTNAME'],buyer=buyer,name=v[1],date=r['FINISHDAY'][:10],amount=v[4],plan=v[5],url=url,source='云南政府采购网',tag=category(buyer,v[1],v[2][:120]))
 
