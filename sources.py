@@ -4,7 +4,7 @@ from urllib.parse import urlencode
 from pathlib import Path
 
 def fetch(url,form=None,raw=False):
-    args=['curl','--fail','--silent','--show-error','--max-time','35','--retry','2','--retry-delay','2','--compressed',url]
+    args=['curl','--fail','--silent','--show-error','--connect-timeout','9','--max-time','28','--retry','1','--retry-delay','2','--compressed',url]
     if form:
         for k,v in form.items(): args.extend(['--form-string', k+'='+str(v)])
     time.sleep(.23)

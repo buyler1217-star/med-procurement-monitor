@@ -24,9 +24,10 @@ jobs:
       - name: Verify and stage
         run: |
           python3 verify.py
+          python3 weekly.py
           mkdir -p public/data
           cp index.html public/
-          cp data/{projects.json,monitor.sqlite,benchmark.csv} public/data/
+          cp data/{projects.json,monitor.sqlite,benchmark.csv,weekly.md} public/data/
       - name: Save history
         if: github.event_name != 'push'
         run: |

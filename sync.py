@@ -5,7 +5,8 @@ import sqlite3,sys,collections,traceback
 from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 D=Path('data')
-cache=Path(sys.argv[1]) if len(sys.argv)>1 else None
+repair=sys.argv[1:]==['--failed']
+cache=Path(sys.argv[1]) if len(sys.argv)>1 and not repair else None
 now=dt.datetime.now(CST)
 today=now.date().isoformat()
 def read(f):return json.loads(f.read_text())
@@ -117,6 +118,7 @@ for area,reader,ann in [('四川',si,sf),('重庆',ci,cf),('云南',lambda d:ynr
     for label,func in [('意向',reader),('公告',ann)]:
         name=area+label
         last=status.get(name,{}).get('success','')
+        if repair and last[:10]==today and status[name]['state'] in ('检索成功','首页抽样'):continue
         date=max('2026-11-01',(dt.date.fromisoformat(last[:10])-dt.timedelta(days=5)).isoformat()) if last else '2026-11-01'
         if cache and area=='云南':
             status[name]={'success':'','state':'仅人工检索'}
@@ -131,7 +133,11 @@ for area,reader,ann in [('四川',si,sf),('重庆',ci,cf),('云南',lambda d:ynr
                     tenders[item['sourceUrl']]={k:item.get(k) for k in ['buyer','projectName','date','sourceUrl','amount','title']}
                     tenders[item['sourceUrl']]['region']=area
                 n+=1
-            status[name]={'success':stamp,'state':'首页抽样' if area=='云南' else ('检索成功' if n else '返回空集'),'read':n}
+            if not n and area!='云南':
+                status[name]={'success':last,'state':'返回空集'}
+                continue
+            status[name]={'success':stamp,'state':'首页抽样' if area=='云南' else '检索成功','read':n}
+            if repair:status[name]['recovered']=True
             print(name,n,flush=True)
         except Exception:
             if cache:raise

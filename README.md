@@ -1,6 +1,6 @@
 # 川渝滇医疗信息化采购观察
 
-[打开看板](https://buyler1217-star.github.io/med-procurement-monitor/) · [项目数据](data/projects.json) · [SQLite](data/monitor.sqlite) · [运行记录](https://github.com/buyler1217-star/med-procurement-monitor/actions)
+[滚动七日清单](data/weekly.md) · [打开看板](https://buyler1217-star.github.io/med-procurement-monitor/) · [项目数据](data/projects.json) · [SQLite](data/monitor.sqlite) · [运行记录](https://github.com/buyler1217-star/med-procurement-monitor/actions)
 
 从 2026 年 11 月起跟踪公开意向。收录内容仅用于发现项目。采购以法定发布媒体及采购文件为准，所有记录均为候选，未匹配不能视为尚未采购。
 
@@ -26,4 +26,4 @@
 
 ## 运行
 
-Python 3.9+ 和 curl，无须 API 密钥。在仓库根目录执行 `python3 sync.py`、`python3 verify.py`，再用 `python3 -m http.server 8080 --bind 127.0.0.1` 预览。数据库视图 monitor 汇总当前项目，disclosures 保存分项，history 保存采集到的版本。首次导入的公开源数据在 data/ledger.json、data/tenders.json。发布目录仅复制网页、项目 JSON、数据库与周期 CSV。
+Python 3.9+ 和 curl，无须 API 密钥。在仓库根目录执行 `python3 sync.py`、`python3 verify.py`，再用 `python3 -m http.server 8080 --bind 127.0.0.1` 预览。数据库视图 monitor 汇总当前项目，disclosures 保存分项，history 保存采集到的版本。若云端读取遇阻，命令 `python3 sync.py --failed` 仅补查北京时间当日未成功的来源。验证后执行 `python3 weekly.py` 生成七日清单。用于增量匹配的公开数据在 data/ledger.json、data/tenders.json。发布目录仅复制网页、项目 JSON、数据库、滚动清单与周期 CSV。

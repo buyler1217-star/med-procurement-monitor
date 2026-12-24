@@ -15,7 +15,7 @@ button:hover,a:hover{color:#00857c}button.on,.primary{background:#096f68;color:w
 label{display:inline-block;font-size:12px;color:#175d68;background:#e9f3f6;border-radius:4px;padding:1px 6px;margin:4px 5px 0 0}.warn{color:#944808;background:#fff3e1}.ok{color:#006957;background:#dff4ee}footer{padding:18px 0 32px;font-size:12px;color:#506871}.sub{margin-top:4px}button:disabled{opacity:.4;cursor:auto}#pages{margin-top:17px}
 @media(max-width:820px){.metrics{grid-template-columns:repeat(2,1fr);gap:7px}.metrics>div{padding:12px}strong{font-size:23px}section{padding:12px}nav{gap:12px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0;gap:7px;border-bottom:1px solid #dbe4e7}td{padding:0;border:0;white-space:normal!important}td:first-child,td:nth-child(2){grid-column:1/-1;width:auto;min-width:0}td:nth-child(n+3):before{display:block;content:attr(data);font-size:11px;color:#607785}td:nth-child(2) small{display:inline;margin-left:5px}#regions button{padding:5px 8px;font-size:13px}.controls select{flex-basis:42%}}
 </style>
-<header><div><div><small>四川　/　重庆　/　云南　 ·　公共采购跟踪</small><h1>医疗信息化采购观察</h1><small id="time">正在读取数据…</small></div><nav>
+<header><div><div><small>四川　/　重庆　/　云南　 ·　公共采购跟踪</small><h1>医疗信息化采购观察</h1><small id="time">正在读取数据…</small></div><nav><a href="https://github.com/buyler1217-star/med-procurement-monitor/blob/main/data/weekly.md">近七日清单 ↗</a>
 <a href="data/monitor.sqlite" download>SQLite 数据库 ↓</a><a href="data/benchmark.csv">周期样本 ↓</a><a href="https://github.com/buyler1217-star/med-procurement-monitor">GitHub ↗</a></nav></div></header>
 <main>
 <div class="metrics" id="stats"></div>
@@ -61,7 +61,7 @@ function start(d){
 all=d.items;asof=d.updated.slice(0,10)
 $('time').textContent='自 2026-11-01 起收录　·　最近生成 '+d.updated+' 北京时间'
 $('coverage').innerHTML='<b>数据范围与来源</b>　四川索引 / 重庆市级平台 / 云南部分收录'+(Object.values(d.status).some(x=>x.state.includes('异常'))?'　⚠ 部分扫描异常':'')
-$('sources').innerHTML=Object.entries(d.status).map(([k,v])=>'<div>'+esc(k)+' · '+esc(v.state)+'<small>最近成功 '+esc(v.success||'暂无自动记录')+'</small></div>').join('')
+$('sources').innerHTML=Object.entries(d.status).map(([k,v])=>'<div>'+esc(k)+' · '+esc(v.state)+(v.recovered?' · 补采':'')+'<small>最近成功 '+esc(v.success||'暂无自动记录')+'</small></div>').join('')
 for(let k of ['month','plan','tag']){
 let opt=[...new Set(all.map(x=>k==='month'?x.date.slice(0,7):x[k]||'未提取'))].sort()
 for(let t of opt)$(k).add(new Option(({month:'意向 ',plan:'预计 ',tag:''})[k]+t,t))
