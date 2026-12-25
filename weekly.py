@@ -20,3 +20,13 @@ for title,col in [('转正式采购的匹配线索','formal'),('新披露或重�
         lines+=['- '+desc+' '+link]
 Path('data/weekly.md').write_text('\n'.join(lines)+'\n')
 
+
+for k,label in [('date','正式采购公告（含重招）'),('change','关联更正')]:
+    rows=[r for r in d['notices'] if r[k]>=start]
+    lines+=['','## '+label+'（'+str(len(rows))+'）','']
+    for r in rows:
+        title=' · '.join([r[k],r['region'],r['buyer'],r['name'],r['code'] or '编号待核'])
+        title=title.replace('<','&lt;').replace('>','&gt;').replace('[','【').replace(']','】').replace('\n',' ')
+        amt=str(r['amount'])+' 万' if r['amount'] else '预算待核'
+        lines.append('- '+title+' · '+amt+' [公告]('+r['url']+')'+(' [更正]('+r['changeUrl']+')' if r['changeUrl'] else ''))
+Path('data/weekly.md').write_text('\n'.join(lines)+'\n')

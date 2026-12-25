@@ -1,3 +1,4 @@
+from formal import build,deadline
 """Run from the repository root. Source outages retain the last good rows."""
 from sources import *
 from cycle import find,index,key,days,clean
@@ -60,9 +61,15 @@ def yf(date):
     for v in ynlist('1'):
         s=v['BULLETINTITLE']
         if not re.search(HEALTH,s):continue
+        found=False
         for r in records.values():
             if r['region']=='云南' and r['buyer'] in s and clean(r['name']) in clean(s):
+                found=True
                 yield dict(projectName=r['name'],buyer=r['buyer'],date=v['FINISHDAY'][:10],title=s,sourceUrl=YN+'ggmxinfo.html?'+urlencode({'bulletinid':v['BULLETIN_ID']}))
+        if not found and category('',s) and re.search('招标公告|竞争性磋商公告|竞争性谈判公告|询价公告',s):
+            buyer=re.search(r'[一-龥]{2,36}?(?:医院|卫生健康委员会|卫生健康局|医疗保障局|妇幼保健院)',s)
+            if buyer and re.fullmatch(r'[\w.-]+',v['BULLETIN_ID']):
+                yield dict(projectName=s,buyer=buyer[0],date=v['FINISHDAY'][:10],title=s,sourceUrl=YN+'ggmxinfo.html?'+urlencode({'bulletinid':v['BULLETIN_ID']}))
 def prepare(r):
     if re.search('职业学院|卫生学校|应急管理局',r['buyer']) or re.search('打印设备维护|安消一体|医疗等设备采购',r['name']):return
     if r['id'] in {'SC-10778999','SC-10533658'}:return
@@ -103,8 +110,9 @@ def export():
         for r in output:
             db.execute('INSERT INTO projects VALUES(?,?,?,?,?,?,?,?)',[r.get(k) for k in 'id first formal link days price hold note'.split()])
     assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+    notices=build(tenders,output,db)
     db.close()
-    obj={'updated':stamp,'status':status,'items':output}
+    obj={'updated':stamp,'status':status,'items':output,'notices':notices}
     for k,v in [('projects',obj),('ledger',records),('tenders',tenders)]:
         (D/(k+'.json')).write_text(json.dumps(v,ensure_ascii=False,sort_keys=True,indent=1))
     print('Projects',collections.Counter(x['region'] for x in output))
@@ -130,7 +138,12 @@ for area,reader,ann in [('四川',si,sf),('重庆',ci,cf),('云南',lambda d:ynr
                     r=prepare(item)
                     if r:records[r['id']]=r
                 elif valid(item['sourceUrl']) and safe(item['buyer']) and safe(item['projectName']) and safe(item['title']) and category(item['buyer'],item['projectName']):
-                    tenders[item['sourceUrl']]={k:item.get(k) for k in ['buyer','projectName','date','sourceUrl','amount','title']}
+                    prev=tenders.get(item['sourceUrl'],{})
+                    if area=='四川' and item.get('id') and not prev.get('due') and '更正' not in item['title'] and not cache:
+                        try:prev['due']=deadline(scitem(item['id']))
+                        except Exception:pass
+                    if item.get('projectNo'):prev['code']=item['projectNo']
+                    tenders[item['sourceUrl']]={**prev,**{k:item.get(k) for k in ['buyer','projectName','date','sourceUrl','amount','title']}}
                     tenders[item['sourceUrl']]['region']=area
                 n+=1
             if not n and area!='云南':

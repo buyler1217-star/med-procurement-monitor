@@ -14,7 +14,7 @@ button:hover,a:hover{color:#00857c}button.on,.primary{background:#096f68;color:w
 #list{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:13px 10px;border-bottom:1px solid #e3eaed;vertical-align:top}th{background:#f2f6f7;white-space:nowrap;font-weight:600;color:#536870}td:first-child{min-width:240px;width:38%}td:nth-child(2){width:21%}td:nth-child(n+3){white-space:nowrap}td b{font-size:14px}tr:hover{background:#f8fbfb}
 label{display:inline-block;font-size:12px;color:#175d68;background:#e9f3f6;border-radius:4px;padding:1px 6px;margin:4px 5px 0 0}.warn{color:#944808;background:#fff3e1}.ok{color:#006957;background:#dff4ee}footer{padding:18px 0 32px;font-size:12px;color:#506871}.sub{margin-top:4px}button:disabled{opacity:.4;cursor:auto}#pages{margin-top:17px}
 @media(max-width:820px){.metrics{grid-template-columns:repeat(2,1fr);gap:7px}.metrics>div{padding:12px}strong{font-size:23px}section{padding:12px}nav{gap:12px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0;gap:7px;border-bottom:1px solid #dbe4e7}td{padding:0;border:0;white-space:normal!important}td:first-child,td:nth-child(2){grid-column:1/-1;width:auto;min-width:0}td:nth-child(n+3):before{display:block;content:attr(data);font-size:11px;color:#607785}td:nth-child(2) small{display:inline;margin-left:5px}#regions button{padding:5px 8px;font-size:13px}.controls select{flex-basis:42%}}
-</style>
+.views{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.views button{font-weight:600}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.zone{text-align:left;white-space:normal;border-top:3px solid #24958c;margin-bottom:12px;padding:14px}.zone.sel{background:#eef8f6}.zone b{font-size:18px}.tip{color:#965017;font-size:12px}#budget{flex-basis:158px}[hidden]{display:none!important}#hint{color:#58717b;margin-bottom:14px}#list td:last-child{line-height:1.9}</style>
 <header><div><div><small>四川　/　重庆　/　云南　 ·　公共采购跟踪</small><h1>医疗信息化采购观察</h1><small id="time">正在读取数据…</small></div><nav><a href="https://github.com/buyler1217-star/med-procurement-monitor/blob/main/data/weekly.md">近七日清单 ↗</a>
 <a href="data/monitor.sqlite" download>SQLite 数据库 ↓</a><a href="data/benchmark.csv">周期样本 ↓</a><a href="https://github.com/buyler1217-star/med-procurement-monitor">GitHub ↗</a></nav></div></header>
 <main>
@@ -26,13 +26,15 @@ label{display:inline-block;font-size:12px;color:#175d68;background:#e9f3f6;borde
 <p>2026 年 4—8 月四川 444 条候选意向，跟踪至 12 月 24 日，严格名称匹配 287 条。中间一半为 41—92.5 天，157 条未匹配未计入。按项目名分类的运维与技术服务匹配 47 条。仅作历史参照。</p>
 <p>按<a href="https://www.mof.gov.cn/zcsjtsgb/gfxwj/202003/t20200302_3583764.htm">财库〔2020〕10号</a>，适用项目原则上提前至少 30 日公开，有例外。正式公告日与开标日是两个节点。短间隔需要回查原公告与是否有更早意向。</p></details>
 <section>
-<div class="flex"><div id="regions"></div><button id="csv" class="primary">导出筛选结果 ↓</button></div>
+<div id="views" class="views"><button data-v="i" class="on">采购意向</button><button data-v="f">正式采购</button><button data-v="l">标段明细</button><button data-v="k">千万级重点看板</button></div><div id="hint"></div><div id="cards"></div><div class="flex"><div id="regions"></div><button id="csv" class="primary">导出筛选结果 ↓</button></div>
 <div class="controls">
 <input id="q" type="search" placeholder="搜索机构、项目、区县、医共体、HIS…" aria-label="关键词">
+<select id="budget" aria-label="金额区间"><option value="">全部金额（万元）</option><option value="a">0 至不足 500 万</option><option value="b">500 至不足 1000 万</option><option value="c">1000 至不足 2000 万</option><option value="d">2000 万及以上</option><option value="na">金额待核</option></select>
+<select id="stage" aria-label="阶段" hidden><option value="">全部阶段</option><option value="today">今日发布或更正</option><option value="pub">正式采购</option><option value="due">截止日未过</option><option value="change">有更正</option><option value="intent">采购意向</option></select>
 <select id="tag" aria-label="方向"><option value="">全部方向</option></select>
 <select id="month" aria-label="意向月"><option value="">全部意向月</option></select>
 <select id="plan" aria-label="预计月"><option value="">全部预计月</option></select>
-<select id="state" aria-label="进度"><option value="">全部进度</option><option value="waiting">未匹配公告</option><option value="seen">已匹配公告</option><option value="week">近 7 天披露</option><option value="recent">近 7 天转公告</option><option value="check">需复核</option></select>
+<select id="state" aria-label="进度"><option value="">全部进度</option><option value="today">今日披露</option><option value="waiting">未匹配公告</option><option value="seen">已匹配公告</option><option value="week">近 7 天披露</option><option value="recent">近 7 天转公告</option><option value="check">需复核</option></select>
 <select id="sort" aria-label="排序"><option value="new">最新披露优先</option><option value="money">预算从高到低</option><option value="early">等待最久优先</option><option value="post">正式公告最新</option></select>
 <button id="reset">重置</button></div>
 <div id="list"></div><div id="pages" class="flex"></div></section>
@@ -44,29 +46,81 @@ const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g
 const fmt=n=>n==null?'待核':n.toLocaleString('zh-CN',{maximumFractionDigits:4}),link=(url,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(t)+'</a>'
 let all=[],rows=[],area='全部',page=1,per=20,asof
 const age=d=>Math.round((Date.parse(asof)-Date.parse(d))/86400000)
+
+let mode='i',dataset
+const areas=['四川','重庆','云南'], cost=x=>x.amount>=1000, dueSoon=x=>x.due&&x.due.slice(0,10)>=asof, current=x=>!x.hold&&!x.formal
+function budget(n){let k=$('budget').value;return !k|| (n==null?k==='na':k===(n<500?'a':n<1000?'b':n<2000?'c':'d'))}
+function stat(a){$('stats').innerHTML=a.map(([k,n,h])=>'<div>'+k+'<strong>'+n+'</strong><small>'+h+'</small></div>').join('')}
+function switchView(v){
+ mode=v
+ if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+({i:'intent',f:'formal',l:'lots',k:'focus'})[v])
+ document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))
+ $('state').hidden=$('plan').hidden=v!=='i';$('stage').hidden=v==='i'
+ $('month').options[0].text='全部发布月'
+ $('sort').options[2].text=v==='i'?'等待最久优先':'截止日最近'
+ $('sort').options[3].hidden=v!=='i'
+ $('reset').click()
+}
+$('views').onclick=e=>{if(e.target.dataset.v)switchView(e.target.dataset.v)}
+function advice(x){
+ if(x.code==='N5111332026000177')return '采购需求已更正，按修订文件核对技术响应'
+ if(x.revised)return '已延期至 '+esc(x.due)+'，重新核对投标计划'
+ if(!x.pub)return x.hold?'核实拆包和重复范围，暂不计额':x.formal?'已有匹配公告，核对采购文件':x.plan&&x.plan<asof.slice(0,7)?'计划月已过，排查改名或延期':'核实资金拨付、采购方案和接口边界'
+ if(x.change&&!x.revised)return '有更正，先核对最新文件和截止时间'
+ if(!x.due)return '先查文件获取期、投标截止与变更'
+ if(!dueSoon(x))return '截止日已过，查结果或重招'
+ if(x.lots.length>1)return '逐包核实资格和限价，避免按项目总额估单'
+ return '先核实文件获取期、资格及交付要求'
+}
+function cards(pool){
+ $('cards').innerHTML=mode!=='k'?'':areas.map(k=>{
+ let a=pool.filter(x=>x.region===k),b=a.filter(x=>x.pub),i=a.filter(x=>!x.pub&&current(x)),soon=b.filter(dueSoon).sort((x,y)=>x.due.localeCompare(y.due)),top=i.sort((x,y)=>y.amount-x.amount)[0],s=soon[0]
+ return '<button data-area="'+k+'" class="zone '+(area===k?'sel':'')+'"><b>'+k+'</b>　'+i.length+' 条待核意向 · '+b.length+' 次公告<small>截止日未过 '+soon.length+' 次　有更正 '+b.filter(x=>x.change).length+' 次</small><p>'+(top?'最大待核意向　'+esc(top.buyer)+' · '+fmt(top.amount)+' 万':'暂无独立待核意向')+'</p><small>'+(s?'优先核对 '+esc(s.buyer)+' · 截止 '+esc(s.due.slice(5))+(s.change?'（有更正）':''):'暂无已知未来截止日，请补查原文')+'</small></button>'
+ }).join('')
+}
+$('cards').onclick=e=>{let b=e.target.closest('button');if(b){area=area===b.dataset.area?'全部':b.dataset.area;render()}}
+function formalRows(){
+ const bid=mode==='f', focus=mode==='k',lot=mode==='l'
+ let a=rows.filter(x=>x.pub),b=rows.filter(x=>!x.pub&&current(x))
+ stat(focus?[['重点意向',rows.length-a.length,'含已匹配及待核记录'],['未匹配且未排除',b.length,'需核实实际进度'],['正式公告',a.length,'含重招，不与意向相加'],['截止日未过',a.filter(dueSoon).length,'按日统计，核对更正及获取期']]:[['当前'+(lot?'标段':'公告'),rows.length,lot?'仅已核包号':'独立于采购意向收录'],[lot?'已知包额':'千万元级公告',rows.filter(x=>lot?x.amount!=null:cost(x)).length,lot?'按包预算或最高限价':'含重新采购'],['截止日未过',a.filter(dueSoon).length,'不保证仍能获取文件'],['有更正',a.filter(x=>x.change).length,'请打开更正原文']])
+ let titles=['项目与标段','采购单位',lot?'包额 / 限价 · 万':'项目预算 · 万','发布日期','采购节点','来源']
+ $('list').innerHTML=rows.length?'<table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.slice((page-1)*per,page*per).map(x=>{
+ let flags='<label class="'+(x.pub?'ok':'')+'">'+esc(x.pub?x.method:(x.hold?'意向 · 暂不计额':'采购意向'))+'</label>'+(cost(x)?'<label class="warn">≥ 1000 万</label>':'')+(x.repeat?'<label>重招</label>':'')
+ let lots=x.pub?(x.lots.length?x.lots.map(([k,n,v])=>'<div class="sub">'+esc(k)+' · '+(n===x.name?'':esc(n)+' · ')+(v==null?'包额待核':fmt(v)+' 万')+'</div>').join(''):'<small>标段未提取</small>'):''
+ let vals=[flags+'<br><b>'+esc(x.name)+'</b>'+lots+'<small>'+esc(x.code)+'</small>'+(focus?'<p class="tip">'+advice(x)+'</p>':''),esc(x.buyer)+'<small>'+esc(x.region)+' '+esc(x.city)+'</small>',fmt(x.amount),x.date+(x.date===asof?'<small>今日</small>':''),x.pub?(x.due?'<small>'+(x.revised?'更正后截止':'原公告截止')+'</small>'+esc(x.due):'截止待核')+(x.change?'<br>'+link(x.changeUrl,'更正 '+x.change.slice(5)):''):('预计 '+esc(x.plan||'待核')+'<small>'+(x.formal?link(x.link,'已匹配 '+x.formal):'未匹配')+'</small>'),link(x.url,x.pub?'公告':'意向')+(x.proof?'<br>'+link(x.proof,'包号依据'):'')+(x.intent?'<br>'+link(x.intent,'意向'):'')]
+ return '<tr>'+vals.map((v,j)=>'<td data="'+titles[j]+'">'+v+'</td>').join('')+'</tr>'
+ }).join('')+'</tbody></table>':'<p>无符合条件的记录，请调整筛选。</p>'
+}
+
 function render(reset=true){
 if(reset)page=1
 let val=k=>$(k).value,q=val('q').toLowerCase().trim().split(/\s+/)
-let pool=all.filter(x=>q.every(t=>[x.name,x.city,x.buyer,x.note,x.tag,x.code].join(' ').toLowerCase().includes(t))&&(!val('tag')||val('tag')===x.tag)&&(!val('month')||x.date.startsWith(val('month')))&&(!val('plan')||(x.plan||'未提取')===val('plan'))&&({'':true,seen:x.formal,waiting:!x.formal,week:age(x.date)<7,recent:x.formal&&age(x.formal)<7,check:x.hold||x.source.includes('转载')||!x.amount||x.versions.length||x.days<30})[val('state')])
+let formal=dataset.notices.map(x=>({...x,pub:true,first:x.date,source:'公告',versions:[]}))
+let list=mode==='i'?all:mode==='f'?formal:mode==='l'?formal.flatMap(x=>x.lots.map(l=>({...x,lots:[l],amount:l[2]}))):[...all,...formal].filter(cost)
+$('hint').textContent=({i:'按意向预算筛选，金额单位为万元。',f:'正式公告独立收录，含重招，未确认包号的项目仅显示总预算。',l:'仅展示有包号依据的标段，按包预算或限价筛选。包额待核时不以总额代填。',k:'含 1000 万元。分地区展示意向与正式公告，两阶段存在重叠，不合计。点击地区查看项目分析。'})[mode]+' 截止时间以最新更正为准，云南仅部分收录。'
+let pool=list.filter(x=>budget(x.amount)&&({'':true,pub:x.pub,intent:!x.pub,today:x.date===asof||x.change===asof,due:dueSoon(x),change:x.change})[val('stage')]&&q.every(t=>[JSON.stringify(x.lots),x.name,x.city,x.buyer,x.note,x.tag,x.code].join(' ').toLowerCase().includes(t))&&(!val('tag')||val('tag')===x.tag)&&(!val('month')||x.date.startsWith(val('month')))&&(!val('plan')||(x.plan||'未提取')===val('plan'))&&({'':true,today:x.date===asof,seen:x.formal,waiting:!x.formal,week:age(x.date)<7,recent:x.formal&&age(x.formal)<7,check:x.hold||x.source?.includes('转载')||!x.amount||x.versions?.length||x.days<30})[val('state')])
 $('regions').innerHTML=['全部','四川','重庆','云南'].map(a=>'<button class="'+(a===area?'on':'')+'" data-area="'+a+'">'+a+' '+pool.filter(x=>a==='全部'||x.region===a).length+'</button>').join('')
+cards(pool)
 rows=pool.filter(x=>area==='全部'||area===x.region)
-rows.sort((a,b)=>({money:(b.amount||0)-(a.amount||0),early:a.first.localeCompare(b.first),post:(b.formal||'').localeCompare(a.formal||''),new:b.date.localeCompare(a.date)})[val('sort')])
+rows.sort((a,b)=>({money:(b.amount||0)-(a.amount||0),early:mode==='i'?a.first.localeCompare(b.first):(a.due&&dueSoon(a)?a.due:'z').localeCompare(b.due&&dueSoon(b)?b.due:'z'),post:(b.formal||'').localeCompare(a.formal||''),new:b.date.localeCompare(a.date)})[val('sort')])
+if(mode!=="i")formalRows();else{
 let matched=rows.filter(x=>x.formal).length,known=rows.filter(x=>x.amount&&!x.hold),total=known.reduce((s,x)=>s+x.amount,0)
 $('stats').innerHTML=[['当前筛选',rows.length,'项','同单位同名合并'],['已知意向预算',fmt(+total.toFixed(2)),'万',known.length+' 项计入，未扣除已公告'],['未匹配公告',rows.length-matched,'项','需回查改名或拆包'],['已匹配公告',matched,'项','可查看间隔与公告链接']].map(([k,n,u,d])=>'<div>'+k+'<strong>'+n+' <span>'+u+'</span></strong><small>'+d+'</small></div>').join('')
 $('list').innerHTML=rows.length?'<table><thead><tr>'+['项目 / 方向','采购人','意向预算 · 万','意向 / 预计采购','正式公告','来源'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.slice((page-1)*per,page*per).map(x=>'<tr><td><b>'+esc(x.name)+'</b><br><label>'+esc(x.tag)+'</label>'+(x.hold?'<label class="warn">暂不计额</label>':'')+(x.note?'<div class="sub">'+esc(x.note)+'</div>':'')+'</td><td>'+esc(x.buyer)+'<small>'+esc(x.region)+' · '+esc(x.city)+'</small></td><td data="意向预算 · 万"><b>'+fmt(x.amount)+'</b></td><td data="意向 / 预计采购">'+esc(x.date)+'<small>预计 '+esc(x.plan||'未提取')+'</small></td><td data="正式公告">'+(x.formal?link(x.link,x.formal)+'<br><label class="'+(x.days<30?'warn':'ok')+'">间隔 '+x.days+' 天</label>':'未匹配<small>已过 '+age(x.first)+' 天</small>')+'</td><td data="来源">'+link(x.url,x.source.includes('转载')?'转载待核':'意向原文')+(x.ref?' · '+link(x.ref,'索引'):'')+x.versions.map(v=>'<small>'+link(v.url,'旧版 '+v.date)+'</small>').join('')+'</td></tr>').join('')+'</tbody></table>':'<p>没有符合条件的记录，可切换地区或重置筛选。</p>'
+}
 let count=Math.max(1,Math.ceil(rows.length/per))
 $('pages').innerHTML='<button '+(page<=1?'disabled':'')+' data-step="-1">上一页</button><small>第 '+page+' / '+count+' 页　共 '+rows.length+' 项</small><button '+(page>=count?'disabled':'')+' data-step="1">下一页</button>'
 }
 function start(d){
-all=d.items;asof=d.updated.slice(0,10)
+dataset=d;all=d.items;asof=d.updated.slice(0,10)
 $('time').textContent='自 2026-11-01 起收录　·　最近生成 '+d.updated+' 北京时间'
 $('coverage').innerHTML='<b>数据范围与来源</b>　四川索引 / 重庆市级平台 / 云南部分收录'+(Object.values(d.status).some(x=>x.state.includes('异常'))?'　⚠ 部分扫描异常':'')
 $('sources').innerHTML=Object.entries(d.status).map(([k,v])=>'<div>'+esc(k)+' · '+esc(v.state)+(v.recovered?' · 补采':'')+'<small>最近成功 '+esc(v.success||'暂无自动记录')+'</small></div>').join('')
 for(let k of ['month','plan','tag']){
-let opt=[...new Set(all.map(x=>k==='month'?x.date.slice(0,7):x[k]||'未提取'))].sort()
-for(let t of opt)$(k).add(new Option(({month:'意向 ',plan:'预计 ',tag:''})[k]+t,t))
+let opt=[...new Set([...all,...d.notices].map(x=>k==='month'?x.date.slice(0,7):x[k]||'未提取'))].sort()
+for(let t of opt)$(k).add(new Option(({month:'发布 ',plan:'预计 ',tag:''})[k]+t,t))
 }
-render()
+switchView(({focus:'k',formal:'f',lots:'l'})[location.hash.slice(1)]||'i')
 }
 $('regions').onclick=e=>{if(e.target.dataset.area){area=e.target.dataset.area;render()}}
 $('pages').onclick=e=>{if(e.target.dataset.step){page+=Number(e.target.dataset.step);render(false);$('regions').scrollIntoView()}}
@@ -74,8 +128,9 @@ document.querySelectorAll('input,select').forEach(e=>e.oninput=()=>render())
 $('reset').onclick=()=>{document.querySelectorAll('select').forEach(e=>e.selectedIndex=0);$('q').value='';area='全部';render()}
 $('csv').onclick=()=>{
 let a=[['地区','市县','单位','项目','方向','预算万元','暂不计额','意向日','预计月','首次意向','公告日','间隔天','来源','链接','公告链接','备注'],...rows.map(x=>[x.region,x.city,x.buyer,x.name,x.tag,x.amount,x.hold?'是':'',x.date,x.plan,x.first,x.formal,x.days,x.source,x.url,x.link,x.note])]
+if(mode!=='i')a=[['阶段','地区','采购人','项目','编号','发布','金额万元','包号与标的','截止时间','来源','更正链接','分析'],...rows.map(x=>[x.pub?'正式公告':'意向',x.region,x.buyer,x.name,x.code,x.date,x.amount,x.lots?.map(l=>l.join(' ')).join(' / '),x.due,x.url,x.changeUrl,advice(x)])]
 let csv=a.map(r=>r.map(v=>'"'+String(v??'').replace(/^\s*[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n'),l=document.createElement('a')
-l.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));l.download='医疗信息化意向-'+asof+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)
+l.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));l.download='医疗信息化-'+mode+'-'+asof+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)
 }
 if(window.snapshot)start(window.snapshot);else fetch('./data/projects.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>$('time').textContent='读取失败，请刷新或下载数据。')
 </script></html>

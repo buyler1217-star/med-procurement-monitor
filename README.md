@@ -27,3 +27,10 @@
 ## 运行
 
 Python 3.9+ 和 curl，无须 API 密钥。在仓库根目录执行 `python3 sync.py`、`python3 verify.py`，再用 `python3 -m http.server 8080 --bind 127.0.0.1` 预览。数据库视图 monitor 汇总当前项目，disclosures 保存分项，history 保存采集到的版本。若云端读取遇阻，命令 `python3 sync.py --failed` 仅补查北京时间当日未成功的来源。验证后执行 `python3 weekly.py` 生成七日清单。用于增量匹配的公开数据在 data/ledger.json、data/tenders.json。发布目录仅复制网页、项目 JSON、数据库、滚动清单与周期 CSV。
+
+## 正式采购与重点项目
+
+[正式公告](https://buyler1217-star.github.io/med-procurement-monitor/#formal) · [标段](https://buyler1217-star.github.io/med-procurement-monitor/#lots) · [分区重点看板](https://buyler1217-star.github.io/med-procurement-monitor/#focus)
+
+2026-12-25 起独立展示正式公告。SQLite 的 notices 表按公告链接保留重招，lots 表按公告和包号保存已核信息。金额均以万元计。四档以 500、1000、2000 为分界，等于边界归入较高一档。项目列表按项目预算筛选，标段按包预算或最高限价筛选，未知单列。重点看板同时列出预算达到 1000 万元的意向和正式公告，可能重叠，不能相加。
+公开索引常缺采购包明细。data/package_review.json 补录已核实的包号及部分云南公告，程序另识别标题中明确标注的单一包号。未取得包额的记录不分摊项目总额。更正按同单位及项目名或编号关联，重招、延期、终止和中标请核对原网。无更正标记不保证未变更。截止日未过按数据生成日比较，不能推断仍可报名。云南首页抽样以外的历史正式公告为人工补录。

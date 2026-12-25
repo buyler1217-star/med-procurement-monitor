@@ -20,3 +20,13 @@ with open('data/benchmark.csv') as f:
     assert len(rows)==444 and len(ds)==287 and statistics.median(ds)==64
 print(len(items),'projects verified')
 
+offers=data['notices']
+assert len(offers)==db.execute("select count(*) from notices").fetchone()[0]
+assert sum(len(n['lots']) for n in offers)==db.execute("select count(*) from lots").fetchone()[0]
+for n in offers:
+    assert n['url'].startswith(('http://','https://'))
+    assert not n['proof'] or n['proof'].startswith('https://')
+    assert not n['due'] or n['due'][:10]>=n['date'],n['code']
+    assert n['amount']==None or n['amount']>=0
+    for lot,name,amt in n['lots']:assert lot and name and (amt==None or amt>=0)
+print(len(offers),'formal notices verified')

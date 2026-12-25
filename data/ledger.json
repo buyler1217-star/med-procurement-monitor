@@ -727,6 +727,19 @@
   "tag": "软件与数据",
   "url": "https://www.ccgp-chongqing.gov.cn/stock-resources/front/intentionView?id=1712227531014549504"
  },
+ "CQ-1712549091436933120": {
+  "amount": 60.0,
+  "buyer": "重庆市璧山区人民医院",
+  "city": "璧山区",
+  "date": "2026-12-25",
+  "id": "CQ-1712549091436933120",
+  "name": "移动护理及护理管理系统升级服务",
+  "plan": "2027-01",
+  "region": "重庆",
+  "source": "重庆市政府采购网",
+  "tag": "运维与技术服务",
+  "url": "https://www.ccgp-chongqing.gov.cn/stock-resources/front/intentionView?id=1712548447367999488"
+ },
  "SC-10438464": {
   "amount": 155.0,
   "buyer": "长宁县中医医院",
@@ -3405,6 +3418,51 @@
   "source": "四川采购索引 · cgtb.cn",
   "tag": "医共体与区域平台",
   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=515239bf-d2c6-4f4f-b7c0-2f842e807506"
+ },
+ "SC-10914010": {
+  "amount": 276.2,
+  "buyer": "邻水县卫生健康局",
+  "city": "广安市邻水县",
+  "code": "YXGK-511623-2026-00536",
+  "date": "2026-12-25",
+  "id": "SC-10914010",
+  "name": "邻水县紧密型县域医共体中心（云）药房和集中（云）审方中心建设项目",
+  "plan": "2026-12",
+  "ref": "https://cgtb.cn/notice/10914010",
+  "region": "四川",
+  "source": "四川采购索引 · cgtb.cn",
+  "tag": "软件与数据",
+  "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=17246249-310f-474e-bfaa-57f0517ee5ab"
+ },
+ "SC-10914013": {
+  "amount": 72.4,
+  "buyer": "宁南县人民医院",
+  "city": "凉山彝族自治州宁南县",
+  "code": "YXGK-513427-2026-00149",
+  "date": "2026-12-25",
+  "id": "SC-10914013",
+  "name": "宁南县人民医院2027年度信息化运维服务项目",
+  "plan": "2027-02",
+  "ref": "https://cgtb.cn/notice/10914013",
+  "region": "四川",
+  "source": "四川采购索引 · cgtb.cn",
+  "tag": "安全与合规",
+  "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=e5893668-3fc8-458c-8d44-a27c6c3b1eca"
+ },
+ "SC-10914713": {
+  "amount": 180.0,
+  "buyer": "自贡市第三人民医院",
+  "city": "自贡市市本级",
+  "code": "YXGK-510301-2026-00549",
+  "date": "2026-12-25",
+  "id": "SC-10914713",
+  "name": "自贡市第三人民医院东华HIIS系统维保服务采购项目",
+  "plan": "2026-12",
+  "ref": "https://cgtb.cn/notice/10914713",
+  "region": "四川",
+  "source": "四川采购索引 · cgtb.cn",
+  "tag": "运维与技术服务",
+  "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=2cf2d58c-cb2b-413e-b9e6-43d6d8842955"
  },
  "YN-ref-0": {
   "amount": 72.0,

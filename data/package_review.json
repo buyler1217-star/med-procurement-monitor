@@ -1,0 +1,249 @@
+{
+ "yn": [
+  {
+   "region": "云南",
+   "title": "云南省医疗保障局云南省医保信息平台业务能力提升2026年度项目-包3：云南医保两定服务系统公开招标公告",
+   "buyer": "云南省医疗保障局",
+   "projectName": "云南省医保信息平台业务能力提升2026年度项目-包3：云南医保两定服务系统",
+   "amount": 260.92,
+   "sourceUrl": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202611/t20261105_27630872.htm",
+   "code": "YNZC2026-G3-06823-YNZZ-0219",
+   "date": "2026-11-05",
+   "due": "2026-11-27 14:30",
+   "lots": [
+    [
+     "包3",
+     "云南医保两定服务系统",
+     260.92
+    ]
+   ]
+  },
+  {
+   "region": "云南",
+   "title": "云南省医疗保障局云南省医保信息平台迁移政务云及适配改造2026年度项目公开招标公告",
+   "buyer": "云南省医疗保障局",
+   "projectName": "云南省医保信息平台迁移政务云及适配改造2026年度项目",
+   "amount": 3779.85,
+   "sourceUrl": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202611/t20261104_27622649.htm",
+   "code": "YNZC2026-G3-06779-YNZY-0085",
+   "date": "2026-11-04",
+   "due": "2026-11-26 14:00",
+   "lots": [
+    [
+     "包1",
+     "医保信息平台迁云及适配",
+     3779.85
+    ]
+   ]
+  },
+  {
+   "region": "云南",
+   "title": "云南省医疗保障局云南省医保信息平台业务能力提升2026年度项目-包6：医保智能应用算力租用及配套运营管理公开招标公告",
+   "buyer": "云南省医疗保障局",
+   "projectName": "云南省医保信息平台业务能力提升2026年度项目-包6：医保智能应用算力租用及配套运营管理",
+   "amount": 120,
+   "sourceUrl": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202611/t20261104_27622779.htm",
+   "code": "YNZC2026-G3-06781-GXZX-0047",
+   "date": "2026-11-04",
+   "due": "2026-11-25 09:30",
+   "lots": [
+    [
+     "包6",
+     "医保智能应用算力及运营",
+     120
+    ]
+   ]
+  },
+  {
+   "region": "云南",
+   "title": "昆明医科大学第二附属医院医学影像报告智能快编系统采购项目公开招标公告",
+   "buyer": "昆明医科大学第二附属医院",
+   "projectName": "医学影像报告智能快编系统采购项目",
+   "amount": 50,
+   "sourceUrl": "https://www.arrbid.com/biddetail/2026-AC40150C57CD423A9963E0262C4CB6F9.html",
+   "code": "YNZC2026-G1-07935-YCZB-0289",
+   "date": "2026-12-17",
+   "due": "2027-01-08 09:30",
+   "lots": [
+    [
+     "包1",
+     "医学影像报告智能快编系统",
+     50
+    ]
+   ]
+  }
+ ],
+ "proof": {
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=06cf03d2-ba9b-4d3d-8739-11e197de231d&planId=8a69c24ea20ffa5f01a2104af556096a": {
+   "proof": "https://lfzct.com/info/MMmZZZZXAAAAKvtE3akjgGCFOAAAABg%3D%3D?city=%E6%B3%B8%E5%B7%9E%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "科教综合楼项目（信息化建设）",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=13bbc1a1-b557-4874-b968-844bfd3d49e6&planId=8a69d1399f5de7cf019f5feac26b6127": {
+   "proof": "https://www.lfzct.com/info/qcZILJu0AKrPeDBirOQnig%3D%3D?city=%E5%AE%9C%E5%AE%BE%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "江安县紧密型医共体信息化建设项目(三次)",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=167bb4ef-42e3-458b-97f2-4238f8e52312&planId=8a69cf37a1bd8fcf01a1bef461403be6": {
+   "proof": "https://www.lfzct.com/info/ZZZZfFTI6vCvyZSmDj40xyCFw%3D%3D?city=%E6%88%90%E9%83%BD%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "成都东部新区区域医疗卫生信息化建设采购项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=19ba72f0-5c05-49fb-893c-5b1e663c5a01&planId=8a69c785a21a4de201a21c3a58fd1ca1": {
+   "proof": "https://yfbzb.com/inviteBid/detail/20261130_652524858.html",
+   "lots": [
+    [
+     "采购包1",
+     "信息化基础建设（应用软硬件）项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=1a9ac20d-a10c-47a5-a36a-c882cb525384&planId=8a69c738a1a9033901a1aa9f550d528e": {
+   "proof": "https://lfzct.com/info/mM4wAy1Jl64zyONRzDZUbw%3D%3D?city=%E7%BB%B5%E9%98%B3%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "绵阳市安州区第二人民医院医疗能力提升建设项目-智慧医院信息化系统建设项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=1bee6fb2-1728-4c10-a5d8-fb6ae519f92b&planId=8a69d13ea1ae200e01a1b053abee7c39": {
+   "proof": "https://www.arrbid.com/biddetail/2026-6F395137A9284A8882C8D4C12748A0CD.html",
+   "lots": [
+    [
+     "采购包1",
+     "AI+市中区数字医共体信息化建设项目(数智化提档升级)静脉用药调配中心+前置处方审核系统(二次)",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=1c2dc0e4-9e46-44e3-9010-2cba3ccf5bbe&planId=8a69cf37a1bd8fcf01a1bef5aa753c2d": {
+   "proof": "https://www.lfzct.com/info/YNjOPjJxmCaT8MxAAAAUmbGUQ%3D%3D?city=%E6%88%90%E9%83%BD%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "新院区信息化建设采购项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=2609c8dc-6e90-4544-891c-2a4da2bb0bd8&planId=8a69c7aea27dac9001a28191e6344c2d": {
+   "proof": "https://www.arrbid.com/biddetail/2026-2E377AC0D9EB453E9B0B77702E3F4B38.html",
+   "lots": [
+    [
+     "采购包1",
+     "沐川县紧密型县域医疗卫生共同体信息化建设项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=40f359d1-59bb-4673-b093-fff821b07d78&planId=8a69f5e89f81df95019f83bb73f06b8c": {
+   "proof": "https://www.lfzct.com/info/tK89DqG4sIxdSamOqVu2tQ%3D%3D?city=%E6%88%90%E9%83%BD%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "三期信息化建设项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4cb540ea-d3ea-41b1-beca-b06ee849d84f&planId=8a69cca5a1ae1d5e01a1b0498bb37bfe": {
+   "proof": "https://www.lfzct.com/info/tKiRc2TtAdCGuLYk0ceR9g%3D%3D?city=%E4%B9%90%E5%B1%B1%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "AI+市中区数字医共体信息化建设项目（数智化提档升级）数据中心、病历质控管理系统等采购",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=614b633a-095e-4c60-82bd-5705ea2ef54e&planId=8a69cdb5a2497e6301a25dd56b833741": {
+   "proof": "https://www.yfbzb.com/inviteBid/detail/20261210_656142069.html",
+   "lots": [
+    [
+     "采购包1",
+     "南部县紧密型医共体信息化建设项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=80909e86-2b9d-4707-89e1-6f71e20d813c&planId=8a69ca6f9fa0df2e019fa2b37615750d": {
+   "proof": "https://www.lfzct.com/info/R4MGKnP4dS8qRm5c6ltKqA%3D%3D?city=%E8%BE%BE%E5%B7%9E%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "达州市卫生健康大数据中心(三次)",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=85215f64-2fe9-4cdb-ace7-6c3ec7bd8517&planId=8a69ceb3a05bd4b201a05ccd7cd33586": {
+   "proof": "https://www.bidcenter.com.cn/news-457282790-1.html",
+   "lots": [
+    [
+     "采购包1",
+     "发热门诊及第二住院大楼信息化建设（数据中心）(三次)",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=bd816529-139c-43db-a906-d8b45abb11f9&planId=8a69d0d4a22c978601a23ff1b093416c": {
+   "proof": "https://www.lfzct.com/info/JFNDAcUezhXzJHxM8ZHAAAAyw%3D%3D?city=%E4%B9%90%E5%B1%B1%E5%B8%82",
+   "lots": [
+    [
+     "采购包1",
+     "马边彝族自治县智慧医疗信息化建设项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=d49113c6-dd6c-4978-863c-d1307ae78a72&planId=8a69cf37a1bd8fcf01a1be0f580c11af": {
+   "proof": "https://www.lfzct.com/info/i9bl6NkcHMaaC9Mdja50Ag%3D%3D",
+   "lots": [
+    [
+     "采购包1",
+     "前锋区智慧医疗新型基础设施信息化建设项目",
+     null
+    ]
+   ]
+  },
+  "https://www.ccgp-chongqing.gov.cn/#/notices/detail/1707022619733438464": {
+   "proof": "https://www.lfzct.com/info/3dGSCmDHEWFAAAA3kUmz8KCGQ%3D%3D?city=%E9%87%8D%E5%BA%86%E5%B8%82",
+   "due": "2026-12-31 09:30",
+   "lots": [
+    [
+     "包1",
+     "中医大模型平台应用与服务",
+     1133
+    ],
+    [
+     "包2",
+     "中医智慧传承平台及中西医智慧医疗服务应用",
+     814.45
+    ],
+    [
+     "包3",
+     "配套硬件集成实施服务",
+     780
+    ]
+   ]
+  }
+ }
+}
