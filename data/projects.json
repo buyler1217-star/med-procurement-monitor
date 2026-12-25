@@ -4238,39 +4238,31 @@
  ],
  "status": {
   "云南公告": {
-   "read": 0,
-   "recovered": true,
-   "state": "首页抽样",
+   "state": "读取异常",
    "success": "2026-12-24 23:31"
   },
   "云南意向": {
-   "read": 0,
-   "recovered": true,
-   "state": "首页抽样",
+   "state": "读取异常",
    "success": "2026-12-24 23:31"
   },
   "四川公告": {
-   "read": 443,
+   "read": 446,
    "state": "检索成功",
-   "success": "2026-12-24 23:24"
+   "success": "2026-12-25 10:32"
   },
   "四川意向": {
    "read": 13,
    "state": "检索成功",
-   "success": "2026-12-24 23:24"
+   "success": "2026-12-25 10:32"
   },
   "重庆公告": {
-   "read": 74,
-   "recovered": true,
-   "state": "检索成功",
+   "state": "读取异常",
    "success": "2026-12-24 23:31"
   },
   "重庆意向": {
-   "read": 6,
-   "recovered": true,
-   "state": "检索成功",
+   "state": "读取异常",
    "success": "2026-12-24 23:31"
   }
  },
- "updated": "2026-12-24 23:31"
+ "updated": "2026-12-25 10:32"
 }

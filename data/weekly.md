@@ -1,13 +1,13 @@
 # 川渝滇医疗信息化采购滚动七日清单
 
-2026-12-18 至 2026-12-24，以北京时间 2026-12-24 23:31 生成的快照为准。按公告日期选取，非本周入库数。
+2026-12-19 至 2026-12-25，以北京时间 2026-12-25 10:32 生成的快照为准。按公告日期选取，非本周入库数。
 
-- 云南公告　首页抽样　最近成功 2026-12-24 23:31
-- 云南意向　首页抽样　最近成功 2026-12-24 23:31
-- 四川公告　检索成功　最近成功 2026-12-24 23:24
-- 四川意向　检索成功　最近成功 2026-12-24 23:24
-- 重庆公告　检索成功　最近成功 2026-12-24 23:31
-- 重庆意向　检索成功　最近成功 2026-12-24 23:31
+- 云南公告　读取异常　最近成功 2026-12-24 23:31
+- 云南意向　读取异常　最近成功 2026-12-24 23:31
+- 四川公告　检索成功　最近成功 2026-12-25 10:32
+- 四川意向　检索成功　最近成功 2026-12-25 10:32
+- 重庆公告　读取异常　最近成功 2026-12-24 23:31
+- 重庆意向　读取异常　最近成功 2026-12-24 23:31
 
 只统计已收录项目。云南非全量，转载日期不等于原始公告日期。金额为意向预算，单位万元。
 
@@ -18,7 +18,7 @@
 - 四川 · 成都市双流区妇幼保健院 · 成都市双流区妇幼保健院2026年HIS系统维保服务采购项目 · 73.7 万元 · 计划 2026-12 · 四川采购索引 · cgtb.cn [意向 2026-11-17](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=bbb8bd0e-194f-4dbc-9a74-7e9553c786b1) [正式公告 2026-12-22](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=fcacf07b-faff-4522-a23f-a154776ca38d&planId=8a69d51ea2497de901a263f16d4a4be2)
 - 四川 · 绵阳市第三人民医院 · 2026年度核心业务系统三级等保测评及软件供应链安全评估服务 · 33.0 万元 · 计划 2026-11 · 四川采购索引 · cgtb.cn [意向 2026-11-13](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=f310c968-4486-4eec-bfad-bc80c6483fbf) [正式公告 2026-12-21](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=56174104-934c-44b5-a71a-3bd214a781f6&planId=8a69c5dea26860d601a2787afbb834e6)
 
-## 新披露或重复披露意向（27）
+## 新披露或重复披露意向（21）
 
 - 四川 · 理县卫生健康局 · 理县紧密型县域医共体信息化（含智慧医院）建设项目 · 910.0 万元 · 计划 2026-12 · 四川采购索引 · cgtb.cn [意向 2026-12-24](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=515239bf-d2c6-4f4f-b7c0-2f842e807506)
 - 四川 · 攀枝花市第三人民医院 · 绩效考核系统（含方案设计） · 95.0 万元 · 计划 2027-05 · 四川采购索引 · cgtb.cn [意向 2026-12-24](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=5eac7dd4-4a5f-4ee3-a977-1d6162579493)
@@ -41,9 +41,3 @@
 - 四川 · 珙县人民医院 · 珙县人民医院医保精细化运营与智慧监管等信息系统建设采购项目 · 144.0 万元 · 计划 2026-12 · 四川采购索引 · cgtb.cn [意向 2026-12-21](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=67babeb4-160e-44b6-8c1e-e873ff82a578)
 - 重庆 · 重庆市双桥经济技术开发区人民医院 · 高质量发展项目信息化项目采购 · 97.4 万元 · 计划 2027-02 · 重庆市政府采购网 [意向 2026-12-21](https://www.ccgp-chongqing.gov.cn/stock-resources/front/intentionView?id=1711082009637556224)
 - 重庆 · 重庆医科大学附属口腔医院 · 重庆医科大学附属口腔医院数字医院信息化建 设(一 期)采购项目 · 2380.0 万元 · 计划 2027-05 · 重庆市政府采购网 [意向 2026-12-21](https://www.ccgp-chongqing.gov.cn/stock-resources/front/intentionView?id=1711074728195928064)
-- 四川 · 井研县中医医院 · 信息技术服务 · 5810.65 万元 · 计划 2026-12 · 四川采购索引 · cgtb.cn · 医共体信息化系统集成 [意向 2026-12-18](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=fc9e9dc1-e121-4c06-bf43-5a6c33ca6fb3)
-- 四川 · 成都市武侯区机投桥社区卫生服务中心 · 新中心信息化 · 43.98 万元 · 计划 2026-12 · 四川采购索引 · cgtb.cn [意向 2026-12-18](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=698b71d5-4a83-496b-9dc8-13c3a76edc8d)
-- 四川 · 绵竹市中医医院 · HIS等主要业务系统数据治理服务 · 40.0 万元 · 计划 2026-12 · 四川采购索引 · cgtb.cn [意向 2026-12-18](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=153b4788-937e-4233-802c-5b4ee9b44596)
-- 四川 · 成都市新都区妇幼保健院 · 成都市新都区妇幼保健院医保综合管理平台建设服务采购项目 · 80.0 万元 · 计划 2027-02 · 四川采购索引 · cgtb.cn [意向 2026-12-18](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=cd4cad7c-72d6-4017-817c-84f7f6848aac)
-- 重庆 · 重庆市长寿区中医院 · 医务管理软件 · 100.0 万元 · 计划 2027-01 · 重庆市政府采购网 [意向 2026-12-18](https://www.ccgp-chongqing.gov.cn/stock-resources/front/intentionView?id=1709929415389089792)
-- 重庆 · 重庆市铜梁区卫生健康委员会 · 铜梁区卫生健康委商用密码应用安全性评估服务 · 98.0 万元 · 计划 2027-01 · 重庆市政府采购网 [意向 2026-12-18](https://www.ccgp-chongqing.gov.cn/stock-resources/front/intentionView?id=1709904249950965760)
