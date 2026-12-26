@@ -5788,8 +5788,8 @@
   {
    "amount": 3601.16,
    "buyer": "南部县卫生健康局",
-   "change": "",
-   "changeUrl": "",
+   "change": "2026-12-25",
+   "changeUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4354bd2f-bff7-4c14-a067-1f482f15e428&planId=8a69cdb5a2497e6301a25dd56b833741",
    "city": "",
    "code": "N5113212026000125",
    "date": "2026-12-10",
@@ -10984,35 +10984,31 @@
  ],
  "status": {
   "云南公告": {
-   "read": 0,
-   "state": "首页抽样",
+   "state": "读取异常",
    "success": "2026-12-25 20:23"
   },
   "云南意向": {
-   "read": 0,
-   "state": "首页抽样",
+   "state": "读取异常",
    "success": "2026-12-25 20:23"
   },
   "四川公告": {
-   "read": 534,
+   "read": 539,
    "state": "检索成功",
-   "success": "2026-12-25 20:23"
+   "success": "2026-12-26 10:19"
   },
   "四川意向": {
    "read": 16,
    "state": "检索成功",
-   "success": "2026-12-25 20:23"
+   "success": "2026-12-26 10:19"
   },
   "重庆公告": {
-   "read": 94,
-   "state": "检索成功",
+   "state": "读取异常",
    "success": "2026-12-25 20:23"
   },
   "重庆意向": {
-   "read": 7,
-   "state": "检索成功",
+   "state": "读取异常",
    "success": "2026-12-25 20:23"
   }
  },
- "updated": "2026-12-25 20:28"
+ "updated": "2026-12-26 10:19"
 }

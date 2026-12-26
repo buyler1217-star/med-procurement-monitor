@@ -1,13 +1,13 @@
 # 川渝滇医疗信息化采购滚动七日清单
 
-2026-12-19 至 2026-12-25，以北京时间 2026-12-25 20:28 生成的快照为准。按公告日期选取，非本周入库数。
+2026-12-20 至 2026-12-26，以北京时间 2026-12-26 10:19 生成的快照为准。按公告日期选取，非本周入库数。
 
-- 云南公告　首页抽样　最近成功 2026-12-25 20:23
-- 云南意向　首页抽样　最近成功 2026-12-25 20:23
-- 四川公告　检索成功　最近成功 2026-12-25 20:23
-- 四川意向　检索成功　最近成功 2026-12-25 20:23
-- 重庆公告　检索成功　最近成功 2026-12-25 20:23
-- 重庆意向　检索成功　最近成功 2026-12-25 20:23
+- 云南公告　读取异常　最近成功 2026-12-25 20:23
+- 云南意向　读取异常　最近成功 2026-12-25 20:23
+- 四川公告　检索成功　最近成功 2026-12-26 10:19
+- 四川意向　检索成功　最近成功 2026-12-26 10:19
+- 重庆公告　读取异常　最近成功 2026-12-25 20:23
+- 重庆意向　读取异常　最近成功 2026-12-25 20:23
 
 只统计已收录项目。云南非全量，转载日期不等于原始公告日期。金额为意向预算，单位万元。
 
@@ -76,11 +76,12 @@
 - 2026-12-21 · 四川 · 四川省肿瘤医院 · MOSAIQ&MIP肿瘤信息管理系统运维及开发服务(三次) · N5100012026003454 · 98.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=c49d966a-a36d-4691-8a63-5db131659b59&planId=8a69f7a4a15b929f01a15c6508562d5a)
 - 2026-12-21 · 四川 · 资阳市雁江区人民医院 · 2026年网络安全运维服务 · N5120022026000188 · 32.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=c5efbd69-5333-4664-ae3d-002171e25318&planId=8a69c5d9a249811201a2633510912340)
 
-## 关联更正（10）
+## 关联更正（11）
 
 - 2026-12-24 · 四川 · 成都市双流区妇幼保健院 · 2026年HIS系统维保服务采购项目 · N5101162026000716 · 73.7 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=fcacf07b-faff-4522-a23f-a154776ca38d&planId=8a69d51ea2497de901a263f16d4a4be2) [更正](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=d6013d15-1b3d-4324-ab81-28adda1501f4&planId=8a69d51ea2497de901a263f16d4a4be2)
 - 2026-12-21 · 四川 · 长宁县人民医院 · HRP和协同办公平台（OA）系统采购项目 · N5115242026000086 · 270.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=a3fc83d4-3e5b-4475-bffd-0f14bf100ace&planId=8a69c77aa20adf3201a20bb06bd93b34) [更正](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=2e26446e-b19b-4c44-9bea-3b5c738a8091&planId=8a69c77aa20adf3201a20bb06bd93b34)
 - 2026-12-21 · 四川 · 乐山市医疗保障局 · 医疗服务价格智能管理系统升级改造项目 · N5111012026000448 · 115.4125 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=b893f69f-5d37-4565-9bf7-a9164c1acfef&planId=8a69c5d9a249811201a24efdf87153b6) [更正](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=765c99f9-65cb-4512-aac0-68fcd0352b53&planId=8a69c5d9a249811201a24efdf87153b6)
+- 2026-12-25 · 四川 · 南部县卫生健康局 · 南部县紧密型医共体信息化建设项目 · N5113212026000125 · 3601.16 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=614b633a-095e-4c60-82bd-5705ea2ef54e&planId=8a69cdb5a2497e6301a25dd56b833741) [更正](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4354bd2f-bff7-4c14-a067-1f482f15e428&planId=8a69cdb5a2497e6301a25dd56b833741)
 - 2026-12-22 · 四川 · 成都市双流区妇幼保健院 · 2026年信息安全等级保护备案服务（三级）采购项目 · N5101162026000687 · 28.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=aeff831c-f655-4561-9724-692a6c9c4751&planId=8a69cd9aa2150cb301a2173dece02257) [更正](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=e61a872d-0bb0-49ed-a477-47b19c397707&planId=8a69cd9aa2150cb301a2173dece02257)
 - 2026-12-25 · 四川 · 泸州市疾病预防控制中心 · 科教综合楼项目（信息化建设） · N5105012026000562 · 1005.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=06cf03d2-ba9b-4d3d-8739-11e197de231d&planId=8a69c24ea20ffa5f01a2104af556096a) [更正](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=bbfcee87-cb64-4e7d-bcfd-5a505693c7b3&planId=8a69c24ea20ffa5f01a2104af556096a)
 - 2026-12-23 · 四川 · 合江县人民医院 · 健康体重管理中心“营养管理系统及人体成分分析仪”采购项目(二次) · N5105222026000240 · 44.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4a8bb22d-f2e3-4438-85eb-49e5b4bd7f31&planId=8a69c747a1c7b77b01a1c8123fa400e2) [更正](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=e6bd73b5-14bf-4b06-a94d-9335f6eac102&planId=8a69c747a1c7b77b01a1c8123fa400e2)
