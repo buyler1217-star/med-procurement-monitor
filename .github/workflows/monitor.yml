@@ -20,14 +20,16 @@ jobs:
       - uses: actions/checkout@v6
       - name: Refresh public notices
         if: github.event_name != 'push'
-        run: python3 sync.py
+        run: |
+          python3 sync.py
+          python3 funding_scan.py
       - name: Verify and stage
         run: |
           python3 verify.py
           python3 weekly.py
           mkdir -p public/data
-          cp index.html public/
-          cp data/{projects.json,monitor.sqlite,benchmark.csv,weekly.md} public/data/
+          cp index.html funding.html themes.css themes.js public/
+          cp data/{projects.json,monitor.sqlite,benchmark.csv,weekly.md,funding.json,funding_scan.json} public/data/
       - name: Save history
         if: github.event_name != 'push'
         run: |

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="themes.css">
 <title>川渝滇 · 医疗信息化采购观察</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#15343f;font:14px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main,header>div{width:min(1320px,94%);margin:auto}
@@ -15,7 +16,7 @@ button:hover,a:hover{color:#00857c}button.on,.primary{background:#096f68;color:w
 label{display:inline-block;font-size:12px;color:#175d68;background:#e9f3f6;border-radius:4px;padding:1px 6px;margin:4px 5px 0 0}.warn{color:#944808;background:#fff3e1}.ok{color:#006957;background:#dff4ee}footer{padding:18px 0 32px;font-size:12px;color:#506871}.sub{margin-top:4px}button:disabled{opacity:.4;cursor:auto}#pages{margin-top:17px}
 @media(max-width:820px){.metrics{grid-template-columns:repeat(2,1fr);gap:7px}.metrics>div{padding:12px}strong{font-size:23px}section{padding:12px}nav{gap:12px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 0;gap:7px;border-bottom:1px solid #dbe4e7}td{padding:0;border:0;white-space:normal!important}td:first-child,td:nth-child(2){grid-column:1/-1;width:auto;min-width:0}td:nth-child(n+3):before{display:block;content:attr(data);font-size:11px;color:#607785}td:nth-child(2) small{display:inline;margin-left:5px}#regions button{padding:5px 8px;font-size:13px}.controls select{flex-basis:42%}}
 .views{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.views button{font-weight:600}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.zone{text-align:left;white-space:normal;border-top:3px solid #24958c;margin-bottom:12px;padding:14px}.zone.sel{background:#eef8f6}.zone b{font-size:18px}.tip{color:#965017;font-size:12px}#budget{flex-basis:158px}[hidden]{display:none!important}#hint{color:#58717b;margin-bottom:14px}#list td:last-child{line-height:1.9}</style>
-<header><div><div><small>四川　/　重庆　/　云南　 ·　公共采购跟踪</small><h1>医疗信息化采购观察</h1><small id="time">正在读取数据…</small></div><nav><a href="https://github.com/buyler1217-star/med-procurement-monitor/blob/main/data/weekly.md">近七日清单 ↗</a>
+<header><div><div><small>四川　/　重庆　/　云南　 ·　公共采购跟踪</small><h1>医疗信息化采购观察</h1><small id="time">正在读取数据…</small></div><nav><a class="fund-link" href="funding.html">医疗资金雷达 ↗</a><a href="https://github.com/buyler1217-star/med-procurement-monitor/blob/main/data/weekly.md">近七日清单 ↗</a>
 <a href="data/monitor.sqlite" download>SQLite 数据库 ↓</a><a href="data/benchmark.csv">周期样本 ↓</a><a href="https://github.com/buyler1217-star/med-procurement-monitor">GitHub ↗</a></nav></div></header>
 <main>
 <div class="metrics" id="stats"></div>
@@ -26,7 +27,7 @@ label{display:inline-block;font-size:12px;color:#175d68;background:#e9f3f6;borde
 <p>2026 年 4—8 月四川 444 条候选意向，跟踪至 12 月 24 日，严格名称匹配 287 条。中间一半为 41—92.5 天，157 条未匹配未计入。按项目名分类的运维与技术服务匹配 47 条。仅作历史参照。</p>
 <p>按<a href="https://www.mof.gov.cn/zcsjtsgb/gfxwj/202003/t20200302_3583764.htm">财库〔2020〕10号</a>，适用项目原则上提前至少 30 日公开，有例外。正式公告日与开标日是两个节点。短间隔需要回查原公告与是否有更早意向。</p></details>
 <section>
-<div id="views" class="views"><button data-v="i" class="on">采购意向</button><button data-v="f">正式采购</button><button data-v="l">标段明细</button><button data-v="k">千万级重点看板</button></div><div id="hint"></div><div id="cards"></div><div class="flex"><div id="regions"></div><button id="csv" class="primary">导出筛选结果 ↓</button></div>
+<div id="views" class="views"><button data-v="i" class="on">采购意向挂网</button><button data-v="f">正式招标采购</button><button data-v="l">标段明细</button><button data-v="k">千万级重点看板</button></div><div id="hint"></div><div id="cards"></div><div class="flex"><div id="regions"></div><button id="csv" class="primary">导出筛选结果 ↓</button></div>
 <div class="controls">
 <input id="q" type="search" placeholder="搜索机构、项目、区县、医共体、HIS…" aria-label="关键词">
 <select id="budget" aria-label="金额区间"><option value="">全部金额（万元）</option><option value="a">0 至不足 500 万</option><option value="b">500 至不足 1000 万</option><option value="c">1000 至不足 2000 万</option><option value="d">2000 万及以上</option><option value="na">金额待核</option></select>
@@ -133,4 +134,4 @@ let csv=a.map(r=>r.map(v=>'"'+String(v??'').replace(/^\s*[=+\-@]/,"'$&").replace
 l.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));l.download='医疗信息化-'+mode+'-'+asof+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)
 }
 if(window.snapshot)start(window.snapshot);else fetch('./data/projects.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>$('time').textContent='读取失败，请刷新或下载数据。')
-</script></html>
+</script><script src="themes.js"></script></html>

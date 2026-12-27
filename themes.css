@@ -1,0 +1,23 @@
+.theme-control{position:fixed;bottom:16px;right:16px;z-index:10;display:flex;align-items:center;gap:8px;padding:6px 9px 6px 12px;background:#fff;color:#203643;border:1px solid #ced9e1;border-radius:9px;box-shadow:0 4px 20px #21385225;font-size:13px}
+.theme-control select{width:auto;min-height:34px;background:#fff;color:#203643;padding:3px 8px}
+body{padding-bottom:60px}
+header nav a.fund-link{border:1px solid currentColor;padding:7px 10px;border-radius:5px;font-weight:600}
+[data-theme=enterprise] body{background:#f1f5fb;color:#172841}
+[data-theme=enterprise] header{background:radial-gradient(ellipse at 90% 0%,#2677ef 0%,transparent 54%),linear-gradient(116deg,#091933,#153d80);border:0;padding:38px 0 48px}
+[data-theme=enterprise] header h1{font-size:clamp(26px,4vw,42px);font-weight:650;letter-spacing:.02em}
+[data-theme=enterprise] header a,[data-theme=enterprise] header small{color:#deedff}
+[data-theme=enterprise] section,[data-theme=enterprise] #stats>div{border-color:#dbe5f5;box-shadow:0 5px 18px #17315a0b}
+[data-theme=enterprise] .primary,[data-theme=enterprise] button.on,[data-theme=enterprise] button.active{background:#185ec4;border-color:#185ec4;color:#fff}
+[data-theme=enterprise] a{color:#1354b2}
+[data-theme=portal] body{background:#f1f2f4;color:#242c36}
+[data-theme=portal] header{background:white;color:#202a38;border-top:5px solid #9d2226;border-bottom:4px solid #a72429;padding:19px 0}
+[data-theme=portal] header h1{color:#182d4d;letter-spacing:.05em}
+[data-theme=portal] header a,[data-theme=portal] header small{color:#344d69}
+[data-theme=portal] main{width:min(1250px,95%);padding-top:16px}
+[data-theme=portal] section,[data-theme=portal] details,[data-theme=portal] .metrics>div,[data-theme=portal] button,[data-theme=portal] select,[data-theme=portal] input{border-radius:2px}
+[data-theme=portal] .views{background:#233e63;padding:5px}
+[data-theme=portal] .views button{background:transparent;color:#fff;border-color:transparent}
+[data-theme=portal] .primary,[data-theme=portal] button.on,[data-theme=portal] button.active{background:#9d2226;border-color:#9d2226;color:white}
+[data-theme=portal] th{background:#e9eef4;color:#253b55}
+[data-theme=portal] a{color:#224778}
+@media(max-width:620px){.theme-control{right:8px;bottom:8px}.theme-control select{max-width:145px}}
