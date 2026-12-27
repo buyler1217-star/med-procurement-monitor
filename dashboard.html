@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>川渝滇医疗采购领导驾驶舱</title>
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="themes.css">
+<header><div><div><small id="updated">正在加载</small><h1>川渝滇医疗采购领导驾驶舱</h1></div><nav><a class="fund-link" href="index.html#intent">采购看板</a><a class="fund-link" href="funding.html">资金雷达</a></nav></div></header>
+<main>
+<div class="cards" id="totals"></div>
+<section>
+  <h2>各地区整体金额与采购数量</h2>
+  <label>公告月份 <select id="month"><option value="">全部</option></select></label>
+  <div class="panel"><table><thead><tr><th>地区</th><th>意向数</th><th>已知意向预算</th><th>正式采购数</th><th>正式采购总预算</th><th>挂网公告次数</th></tr></thead><tbody id="summary"></tbody></table></div>
+  <p class="muted">意向预算沿用看板计入口径。正式采购按地区和采购编号归并，缺编号时按采购方、项目名归并。每组取最新公告，缺金额不计额。两阶段有重叠，金额分别统计。统计范围为本站已收录记录，云南覆盖较少。</p>
+</section>
+<section><h2>区域预算对比</h2><p><small>绿色为已知意向预算，蓝色为正式采购总预算。</small></p><div id="bars"></div></section>
+</main>
+<script src="themes.js"></script><script src="shared.js"></script>
+<script>
+const {regions,yuan,sum,intentKnown,noticeKnown,uniqueNotices,procurementLink,load,escape}=monitor;
+const byId=id=>document.getElementById(id);
+function report(data) {
+  const month=byId('month').value;
+  const inScope=row=>!month||row.date.startsWith(month);
+  const intents=data.items.filter(inScope), notices=data.notices.filter(inScope);
+  const latest=uniqueNotices(notices);
+  const sums=regions.map(region=>{
+    const intent=intents.filter(r=>r.region===region);
+    const formal=latest.filter(r=>r.region===region);
+    const iKnown=intentKnown(intent), fKnown=noticeKnown(formal);
+    return {region,i:intent.length,f:formal.length,a:sum(iKnown),b:sum(fKnown),
+      ik:iKnown.length,fk:fKnown.length,publications:notices.filter(r=>r.region===region).length};
+  });
+  const cards=[['已知意向预算',yuan(sum(intentKnown(intents))),intents.length+' 条意向'],
+    ['正式采购总预算',yuan(sum(noticeKnown(latest))),latest.length+' 个项目或采购包'],
+    ['正式挂网公告',notices.length+' 条','含重招及同一项目多次挂网']];
+  byId('totals').innerHTML=cards.map(([title,value,sub])=>'<div class="card">'+title+'<strong>'+value+'</strong><small>'+sub+'</small></div>').join('');
+  const href=(view,region)=>procurementLink(view, region).replace('#',month?'&month='+encodeURIComponent(month)+'#':'#');
+  byId('summary').innerHTML=sums.map(r=>'<tr><th scope="row">'+r.region+'</th><td><a href="'+escape(href('intent',r.region))+'">'+r.i+'</a></td><td class="amount">'+yuan(r.a)+'<small>'+r.ik+' 条计额</small></td><td><a href="'+escape(href('formal',r.region))+'">'+r.f+'</a></td><td class="amount">'+yuan(r.b)+'<small>'+r.fk+' 个计额</small></td><td>'+r.publications+'</td></tr>').join('');
+  const peak=Math.max(1,...sums.flatMap(r=>[r.a,r.b]));
+  byId('bars').innerHTML=sums.map(r=>'<div class="compare"><b>'+r.region+'</b><div class="bars" aria-label="'+r.region+' 意向 '+yuan(r.a)+'，正式采购 '+yuan(r.b)+'"><div class="intent"><i style="width:'+100*r.a/peak+'%"></i></div><div><i style="width:'+100*r.b/peak+'%"></i></div></div></div>').join('');
+}
+load('data/projects.json').then(data=>{
+  byId('updated').textContent='采购数据更新于 '+data.updated+'（北京时间）';
+  const months=new Set([...data.items,...data.notices].map(r=>r.date.slice(0,7)));
+  for(const month of [...months].sort().reverse()) byId('month').add(new Option(month,month));
+  byId('month').onchange=()=>report(data);
+  report(data);
+}).catch(()=>byId('updated').textContent='采购数据未加载，请刷新。');
+</script>
+</html>

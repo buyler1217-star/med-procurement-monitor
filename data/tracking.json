@@ -1,0 +1,609 @@
+{
+ "asOf": "2026-12-28",
+ "cases": [
+  {
+   "id": "muchuan",
+   "title": "沐川医共体信息化",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "沐川县紧密型县域医共体急诊急救一体化建设项目",
+     "region": "四川",
+     "city": "乐山市 · 沐川县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-05-28",
+     "year": 2026,
+     "amount": 3500.0,
+     "note": "第22期 · 医共体配套",
+     "digital": false,
+     "url": "https://static.sse.com.cn/disclosure/bond/announcement/local/c/new/2026-05-21/0000_20260521_K0OI.pdf#page=11"
+    },
+    {
+     "name": "沐川县紧密型县域医共体急诊急救一体化建设项目",
+     "region": "四川",
+     "city": "乐山市 · 沐川县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-11-05",
+     "year": 2026,
+     "amount": 4060.0,
+     "note": "第59期 · 医共体配套",
+     "digital": false,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202610/P020261029560593307991.pdf#page=38"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "沐川县紧密型县域医疗卫生共同体信息化建设项目",
+     "buyer": "沐川县人民医院",
+     "region": "四川",
+     "city": "乐山市沐川县",
+     "date": "2026-07-01",
+     "amount": 1350.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6b9f7ed8-9e56-42c2-87df-8d3507943d75",
+     "code": "YXGK-511129-2026-00041",
+     "id": 9620769,
+     "stage": "intent"
+    },
+    {
+     "name": "沐川县紧密型县域医疗卫生共同体信息化建设项目",
+     "buyer": "沐川县人民医院",
+     "region": "四川",
+     "city": "乐山市沐川县",
+     "date": "2026-07-30",
+     "amount": 1350.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=db276785-da22-46ee-8f1d-e82e86ffb42b",
+     "code": "YXGK-511129-2026-00067",
+     "id": 10095294,
+     "stage": "intent"
+    },
+    {
+     "name": "沐川县紧密型县域医疗卫生共同体信息化建设项目",
+     "buyer": "沐川县人民医院",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-10-22",
+     "amount": 1350.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6e9718ae-9cd3-423e-b1b8-af28050ad10e&planId=8a69c97ca15b978b01a15c48be791f26",
+     "code": "N5111292026000073",
+     "id": 10379118,
+     "stage": "formal"
+    },
+    {
+     "name": "沐川县紧密型县域医疗卫生共同体信息化建设项目",
+     "buyer": "沐川县人民医院",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-12-18",
+     "amount": 1350.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=2609c8dc-6e90-4544-891c-2a4da2bb0bd8&planId=8a69c7aea27dac9001a28191e6344c2d",
+     "code": "N5111292026000089",
+     "id": 10820629,
+     "stage": "formal"
+    }
+   ],
+   "basis": "关联线索",
+   "note": "债券原文的项目为急诊急救一体化建设。主标信息化名称不同，尚缺资金归属凭证。10月和12月公告编号不同，均保留。"
+  },
+  {
+   "id": "nanbu",
+   "title": "南部县紧密型医共体",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "南部县紧密型医共体信息化建设项目",
+     "region": "四川",
+     "city": "南充市 · 南部县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-03-31",
+     "year": 2026,
+     "amount": 3000.0,
+     "note": "第17期 · 医疗数字化",
+     "digital": true,
+     "url": "https://static.sse.com.cn/disclosure/bond/announcement/local/c/new/2026-03-24/0000_20260324_NTFD.pdf#page=22"
+    }
+   ],
+   "nodes": [
+    {
+     "amount": 3601.16,
+     "buyer": "南部县卫生健康局",
+     "city": "南充市南部县",
+     "code": "YXGK-511321-2026-00134",
+     "date": "2026-11-20",
+     "days": 20,
+     "first": "2026-11-20",
+     "formal": "2026-12-10",
+     "id": "SC-10546045",
+     "link": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=614b633a-095e-4c60-82bd-5705ea2ef54e&planId=8a69cdb5a2497e6301a25dd56b833741",
+     "name": "南部县紧密型医共体信息化建设项目",
+     "plan": "2026-12",
+     "price": 3601.16,
+     "ref": "https://cgtb.cn/notice/10546045",
+     "region": "四川",
+     "source": "四川采购索引 · cgtb.cn",
+     "tag": "医共体与区域平台",
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=dc5b472b-e7e4-4591-bf0d-5ceb2fd005bc",
+     "versions": [],
+     "stage": "intent"
+    },
+    {
+     "amount": 3601.16,
+     "buyer": "南部县卫生健康局",
+     "change": "2026-12-25",
+     "changeUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4354bd2f-bff7-4c14-a067-1f482f15e428&planId=8a69cdb5a2497e6301a25dd56b833741",
+     "city": "",
+     "code": "N5113212026000125",
+     "date": "2026-12-10",
+     "due": "2026-12-31 10:00",
+     "intent": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=dc5b472b-e7e4-4591-bf0d-5ceb2fd005bc",
+     "lots": [
+      [
+       "采购包1",
+       "南部县紧密型医共体信息化建设项目",
+       null
+      ]
+     ],
+     "method": "招标",
+     "name": "南部县紧密型医共体信息化建设项目",
+     "proof": "https://www.yfbzb.com/inviteBid/detail/20261210_656142069.html",
+     "region": "四川",
+     "repeat": false,
+     "revised": false,
+     "tag": "医共体与区域平台",
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=614b633a-095e-4c60-82bd-5705ea2ef54e&planId=8a69cdb5a2497e6301a25dd56b833741",
+     "stage": "formal"
+    }
+   ],
+   "basis": "同名项目",
+   "note": "三份原文的项目名称一致，实际拨付和标段用款待核。"
+  },
+  {
+   "id": "jiangan",
+   "title": "江安县紧密型医共体",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "江安县紧密型医共体信息化建设项目",
+     "region": "四川",
+     "city": "宜宾市 · 江安县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-03-31",
+     "year": 2026,
+     "amount": 1000.0,
+     "note": "第17期 · 医疗数字化",
+     "digital": true,
+     "url": "https://static.sse.com.cn/disclosure/bond/announcement/local/c/new/2026-03-24/0000_20260324_NTFD.pdf#page=25"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "江安县紧密型医共体信息化建设项目",
+     "buyer": "江安县中医医院",
+     "region": "四川",
+     "city": "宜宾市江安县",
+     "date": "2026-03-03",
+     "amount": 3000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=346509bc-7b05-40b0-b43e-282da1a4b400",
+     "code": "YXGK-511523-2026-00031",
+     "id": 9640656,
+     "stage": "intent"
+    },
+    {
+     "name": "江安县紧密型医共体信息化建设项目",
+     "buyer": "江安县中医医院",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-08-03",
+     "amount": 3000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=73fe4454-4ebd-4b1a-9028-5656870f20f5&planId=8a69d1399f5de7cf019f5feac26b6127",
+     "code": "N5115232026000070",
+     "id": 10100055,
+     "stage": "formal"
+    },
+    {
+     "name": "江安县紧密型医共体信息化建设项目(二次)",
+     "buyer": "江安县中医医院",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-10-27",
+     "amount": 3000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=fd6513a7-f642-4807-ae84-97e3e56c4c43&planId=8a69d1399f5de7cf019f5feac26b6127",
+     "code": "N5115232026000070",
+     "id": 10407119,
+     "stage": "formal"
+    },
+    {
+     "name": "江安县紧密型医共体信息化建设项目(三次)",
+     "buyer": "江安县中医医院",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-11-23",
+     "amount": 3000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=13bbc1a1-b557-4874-b968-844bfd3d49e6&planId=8a69d1399f5de7cf019f5feac26b6127",
+     "code": "N5115232026000070",
+     "id": 10563564,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同名项目",
+   "note": "意向先于本期发行，按首份公开招标计时，同一采购编号保留重招记录。"
+  },
+  {
+   "id": "pengshan",
+   "title": "彭山区紧密型县域医共体",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "彭山区紧密型县域医共体信息化建设项目",
+     "region": "四川",
+     "city": "眉山市 · 彭山区",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-09-30",
+     "year": 2026,
+     "amount": 2000.0,
+     "note": "第46期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202609/P020260922523453044953.pdf#page=9"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "彭山区紧密型县域医共体信息化建设项目",
+     "buyer": "眉山市彭山区人民医院（眉山市第三人民医院）",
+     "region": "四川",
+     "city": "眉山市彭山区",
+     "date": "2026-09-20",
+     "amount": 2000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4116d88b-6c1c-4c27-ac93-39a9b3f8d719",
+     "code": "YXGK-511403-2026-00161",
+     "id": 10234857,
+     "stage": "intent"
+    },
+    {
+     "name": "彭山区紧密型县域医共体信息化建设项目",
+     "buyer": "眉山市彭山区人民医院（眉山市第三人民医院）",
+     "region": "四川",
+     "city": "眉山市",
+     "date": "2026-11-11",
+     "amount": 2000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=edd97c10-030a-45a3-b262-01b819999ebe&planId=8a69d073a1c7b6cf01a1c8158513011e",
+     "code": "N5114032026000131",
+     "id": 10482643,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同名项目",
+   "note": "意向先于本期发行，合同支付与到账另核。"
+  },
+  {
+   "id": "leshan",
+   "title": "乐山数字医共体 · 数据中心包",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "AI+市中区数字医共体信息化建设项目",
+     "region": "四川",
+     "city": "乐山市 · 乐山市中区",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-09-30",
+     "year": 2026,
+     "amount": 2500.0,
+     "note": "第46期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202609/P020260922523453044953.pdf#page=7"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "AI+市中区数字医共体信息化建设项目（数智化提档升级）数据中心、病历质控管理系统等采购",
+     "buyer": "乐山市市中区人民医院（乐山市第二人民医院）",
+     "region": "四川",
+     "city": "乐山市市中区",
+     "date": "2026-09-22",
+     "amount": 1570.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=42778dfa-a49a-4583-9f2f-058ee4d39261",
+     "code": "YXGK-511102-2026-00161",
+     "id": 10244013,
+     "stage": "intent"
+    },
+    {
+     "name": "AI+市中区数字医共体信息化建设项目（数智化提档升级）数据中心、病历质控管理系统等采购",
+     "buyer": "乐山市市中区人民医院（乐山市第二人民医院）",
+     "region": "四川",
+     "city": "乐山市",
+     "date": "2026-11-18",
+     "amount": 1570.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4cb540ea-d3ea-41b1-beca-b06ee849d84f&planId=8a69cca5a1ae1d5e01a1b0498bb37bfe",
+     "code": "N5111022026000134",
+     "id": 10530828,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同项目子标",
+   "note": "仅比较数据中心、病历质控管理系统包，静脉调配包另计。"
+  },
+  {
+   "id": "qianfeng",
+   "title": "前锋区智慧医疗 · 主项目",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "前锋区智慧医疗新型基础设施信息化建设项目",
+     "region": "四川",
+     "city": "广安市 · 前锋区",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-11-05",
+     "year": 2026,
+     "amount": 1000.0,
+     "note": "第59期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202610/P020261029560593307991.pdf#page=45"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "前锋区智慧医疗新型基础设施信息化建设项目",
+     "buyer": "广安市前锋区人民医院",
+     "region": "四川",
+     "city": "广安市前锋区",
+     "date": "2026-05-15",
+     "amount": 6500.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=f9dea432-1c26-4773-b691-7a4f1232a5dc",
+     "code": "YXGK-511603-2026-00037",
+     "id": 9628323,
+     "stage": "intent"
+    },
+    {
+     "name": "前锋区智慧医疗新型基础设施信息化建设项目",
+     "buyer": "广安市前锋区人民医院",
+     "region": "四川",
+     "city": "广安市",
+     "date": "2026-11-10",
+     "amount": 6500.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=d49113c6-dd6c-4978-863c-d1307ae78a72&planId=8a69cf37a1bd8fcf01a1be0f580c11af",
+     "code": "N5116032026000056",
+     "id": 10476083,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同名项目",
+   "note": "主项目独立计时，设计、监理和云资源租赁另有意向。"
+  },
+  {
+   "id": "derong",
+   "title": "得荣县医共体 · 一期主项目",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "得荣县紧密型医共体信息化项目（一期）",
+     "region": "四川",
+     "city": "甘孜藏族自治州 · 得荣县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-11-05",
+     "year": 2026,
+     "amount": 1180.0,
+     "note": "第59期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202610/P020261029560593307991.pdf#page=51"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "得荣县紧密型医共体信息化项目（一期）",
+     "buyer": "得荣县卫生健康局",
+     "region": "四川",
+     "city": "甘孜藏族自治州得荣县",
+     "date": "2026-01-16",
+     "amount": 2400.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=bd5557a1-c02c-4049-9445-c5645ea0b321",
+     "code": "YXGK-513338-2026-00002",
+     "id": 9645804,
+     "stage": "intent"
+    },
+    {
+     "name": "得荣县紧密型医共体信息化项目（一期）",
+     "buyer": "得荣县卫生健康局",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-05-25",
+     "amount": 2400.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=c5a9da2f-0bd5-40f9-8736-a3a8284499a5&planId=8a69c2959e5c5d96019e5cf6e1bd15e5",
+     "code": "N5133382026000035",
+     "id": 6740436,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同名项目",
+   "note": "一期主项目较本期债券发行更早挂网。云服务包单独招标。"
+  },
+  {
+   "id": "anzhou",
+   "title": "安州区中医院 · 信息化包",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "绵阳市安州区中医院智慧中医药健康服务能力提升项目",
+     "region": "四川",
+     "city": "绵阳市 · 安州区",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-03-31",
+     "year": 2026,
+     "amount": 1000.0,
+     "note": "第15期 · 医疗数字化",
+     "digital": true,
+     "url": "https://static.sse.com.cn/disclosure/bond/announcement/local/c/new/2026-03-24/0000_20260324_NTFD.pdf#page=14"
+    },
+    {
+     "name": "绵阳市安州区中医院智慧中医药健康服务能力提升项目",
+     "region": "四川",
+     "city": "绵阳市 · 安州区",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-09-30",
+     "year": 2026,
+     "amount": 2000.0,
+     "note": "第46期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202609/P020260922523453044953.pdf#page=6"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "绵阳市安州区中医院智慧中医药健康服务能力提升项目-信息化建设项目",
+     "buyer": "绵阳市安州区卫生健康局",
+     "region": "四川",
+     "city": "绵阳市安州区",
+     "date": "2026-04-13",
+     "amount": 800.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=08667602-d5da-4063-a705-da3261ba8558",
+     "code": "YXGK-510705-2026-00049",
+     "id": 9633833,
+     "stage": "intent"
+    },
+    {
+     "name": "绵阳市安州区中医院智慧中医药健康服务能力提升项目-信息化建设项目",
+     "buyer": "绵阳市安州区卫生健康局",
+     "region": "四川",
+     "city": "绵阳市",
+     "date": "2026-04-21",
+     "amount": 800.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=1dddcabb-c4e4-438e-878c-876edbaa5f6c&planId=8a69d5f19d9884bc019d995230d314f5",
+     "code": "N5107052026000038",
+     "id": 6745133,
+     "stage": "formal"
+    },
+    {
+     "name": "绵阳市安州区中医院智慧中医药健康服务能力提升项目-信息化建设项目(二次)",
+     "buyer": "绵阳市安州区卫生健康局",
+     "region": "四川",
+     "city": "绵阳市",
+     "date": "2026-07-07",
+     "amount": 800.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=907aaf9c-d735-4474-9b87-aebadb76aacd&planId=8a69d5f19d9884bc019d995230d314f5",
+     "code": "N5107052026000038",
+     "id": 6733958,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同项目子标",
+   "note": "只比较信息化包，电梯、监理等配套包不纳入同一时间线。"
+  },
+  {
+   "id": "nanjiang",
+   "title": "南江县域医共体",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "南江县县域医疗卫生共同体信息化项目",
+     "region": "四川",
+     "city": "巴中市 · 南江县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-01-22",
+     "year": 2026,
+     "amount": 4000.0,
+     "note": "第6期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202601/P020260115783707777595.pdf#page=61"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "南江县县域医疗卫生共同体信息化项目",
+     "buyer": "南江县卫生健康局",
+     "region": "四川",
+     "city": "巴中市南江县",
+     "date": "2026-02-05",
+     "amount": 4000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4d5d5f5f-060c-46f1-9956-a8b409246904",
+     "code": "YXGK-511922-2026-00027",
+     "id": 9643344,
+     "stage": "intent"
+    },
+    {
+     "name": "南江县县域医疗卫生共同体信息化项目",
+     "buyer": "南江县卫生健康局",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-03-20",
+     "amount": 4000.0,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=2f8255c1-dbe3-4d14-8a37-be5d32d26a87&planId=8a69d5b39d035702019d056b8a8b54e7",
+     "code": "N5119222026000019",
+     "id": 6748597,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同名项目",
+   "note": "项目名称一致，项目资金拨付待核。"
+  },
+  {
+   "id": "batang",
+   "title": "巴塘县医疗信息化 · 监理包",
+   "region": "四川",
+   "fund": [
+    {
+     "name": "巴塘县县域医疗机构信息化建设项目",
+     "region": "四川",
+     "city": "甘孜藏族自治州 · 巴塘县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-08-25",
+     "year": 2026,
+     "amount": 1300.0,
+     "note": "第41期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202608/P020260818756440213028.pdf#page=61"
+    },
+    {
+     "name": "巴塘县县域医疗机构信息化建设项目",
+     "region": "四川",
+     "city": "甘孜藏族自治州 · 巴塘县",
+     "type": "专项债",
+     "status": "已发行",
+     "date": "2026-11-05",
+     "year": 2026,
+     "amount": 1000.0,
+     "note": "第59期 · 医疗数字化",
+     "digital": true,
+     "url": "https://www.chinabond.com.cn/xxpl/ywzc_fxyfxdh/fxyfxdh_zqzl/zkzl_dfzxxpl/zdfzxxpl_xxplwj/xxplwj_fxqpl/202610/P020261029560593307991.pdf#page=51"
+    }
+   ],
+   "nodes": [
+    {
+     "name": "巴塘县卫生健康局关于巴塘县县域医疗机构信息化建设项目监理服务采购项目",
+     "buyer": "巴塘县卫生健康局",
+     "region": "四川",
+     "city": "甘孜藏族自治州巴塘县",
+     "date": "2026-03-16",
+     "amount": 49.88,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=61dccf18-6d18-4f29-b8ab-e0a763398162",
+     "code": "YXGK-513335-2026-00028",
+     "id": 9638671,
+     "stage": "intent"
+    },
+    {
+     "name": "关于巴塘县县域医疗机构信息化建设项目监理服务采购项目",
+     "buyer": "巴塘县卫生健康局",
+     "region": "四川",
+     "city": "四川省本级",
+     "date": "2026-07-27",
+     "amount": 49.88,
+     "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=9c548705-45e4-4eb1-86bc-3b3222783e5b&planId=8a69d1439d035705019d055b9a214bf0",
+     "code": "N5133352026000054",
+     "id": 9616230,
+     "stage": "formal"
+    }
+   ],
+   "basis": "同项目子标",
+   "note": "监理包早于本次发行，单独观察本包采购周期。"
+  }
+ ]
+}

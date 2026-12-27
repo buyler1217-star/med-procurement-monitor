@@ -2,7 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin, urlsplit, urlencode
 import json
 import re
 from pathlib import Path
@@ -10,6 +10,8 @@ from sources import fetch
 
 SOURCES = [
     ('财政部医疗能力补助','中央','https://sbs.mof.gov.cn/zxzyzf/ylnlts/'),
+    ('财政部医疗救助','中央','https://sbs.mof.gov.cn/zxzyzf/yljzbzzj/'),
+    ('财政部城乡居民医保','中央','https://sbs.mof.gov.cn/ybxzyzf/cxjmylbxzyzf/'),
     ('财政部公共卫生补助','中央','https://sbs.mof.gov.cn/zxzyzf/ggwsfwbzzj/'),
     ('重庆财政局政府债务','重庆','https://czj.cq.gov.cn/zwgk_268/zfxxgkml/dfzfzw/'),
     ('地方政府债券发行前公告','川渝滇','https://www.celma.org.cn/fxqgg/index.jhtml'),
@@ -56,11 +58,35 @@ def scan(source):
             rows.append(dict(name=title,url=url,date=str(published),region=region,source=label))
     return rows
 
+def chinabond(region, channel):
+    endpoint = 'https://www.chinabond.com.cn/cbiw/lgb/infoListByPath?'
+    rows = []
+    # December plans often appear in the prior disclosure year.
+    years = {today.year, cutoff.year, today.year + 1}
+    for year in sorted(years):
+        params = {'_tp_lgbInfo':1, 'pageSize':40, 'channelName':'xxplwj_'+channel,
+                  'issuer':'', 'infoName':region, 'disClosureYear':year, 'depth':3, 'lan':''}
+        result = fetch(endpoint + urlencode(params))
+        if str(result.get('code')) != '200':
+            raise ValueError('中国债券信息网未返回成功状态')
+        for entry in result.get('lgbInfoList', []):
+            name, stamp, raw = entry['title'], entry['createTime'][:10], entry.get('property0','')
+            if not raw.startswith('https://www.chinabond.com.cn/') or not str(cutoff) <= stamp <= str(today):
+                continue
+            if channel == 'fxqpl' and not re.search(r'政府专项债券|[）)、]专项债券',name):
+                continue
+            # The .json link contains the dated official disclosure and attachment links.
+            rows.append(dict(name=name,url=raw,date=stamp,region=region,source='中国债券信息网'))
+    return rows
+
 def refresh(source):
     label = source[0]
     try:
-        rows = scan(source)
-        return label, {'status':'已读取', 'checked':now.isoformat(timespec='minutes'), 'rows':rows}
+        rows = chinabond(region=source[1],channel=source[2]) if source[2] in {"fxjh","fxqpl"} else scan(source)
+        merged = {row['url']:row for row in previous.get(label,{}).get('rows',[]) if row['date'] >= str(cutoff)}
+        merged.update((row['url'],row) for row in rows)
+        return label, {'status':'已读取', 'checked':now.isoformat(timespec='minutes'),
+                       'rows':sorted(merged.values(),key=lambda r:r['date'],reverse=True)}
     except Exception:
         return label, {**previous.get(label,{}),'status':'读取异常，保留上次结果','checked':now.isoformat(timespec='minutes')}
 
@@ -71,7 +97,12 @@ if __name__ == '__main__':
     output = Path('data/funding_scan.json')
     previous = json.loads(output.read_text()) if output.exists() else {}
     with ThreadPoolExecutor(4) as pool:
-        data = dict(pool.map(refresh,SOURCES))
+        sources = SOURCES + [
+            (f'{region}债券{label}', region, channel)
+            for region in ('四川','重庆','云南')
+            for channel,label in (('fxjh','发行计划'),('fxqpl','发行披露'))
+        ]
+        data = dict(pool.map(refresh,sources))
     pending = output.with_suffix('.tmp')
     pending.write_text(json.dumps(data,ensure_ascii=False,indent=1)+'\n')
     pending.replace(output)

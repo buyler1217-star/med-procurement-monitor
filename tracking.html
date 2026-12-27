@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>医疗项目业务追踪</title>
+<link rel="stylesheet" href="report.css"><link rel="stylesheet" href="themes.css">
+<header><div><div><small>从资金披露到意向与正式挂网</small><h1>医疗项目业务追踪</h1></div><nav><a class="fund-link" href="index.html#formal">采购看板</a><a class="fund-link" href="funding.html">资金雷达</a><a class="fund-link" href="dashboard.html">驾驶舱</a></nav></div></header>
+<main>
+<div class="cards" id="overview"></div>
+<section><h2>10 个典型项目的时间关系</h2><p class="muted">按本轮核到的最早一期债券、对应意向和第一份正式招标计算自然日差。项目不同标段独立核对。负数表示意向或招标早于该期发行。</p>
+<div class="panel"><table><thead><tr><th>项目</th><th>首笔关联发行</th><th>首份相关意向</th><th>首份正式招标</th><th>发行 → 意向</th><th>意向 → 招标</th><th>发行 → 招标</th></tr></thead><tbody id="grid"></tbody></table></div></section>
+<section><h2>逐项目证据与采购进度</h2><div id="evidence"></div></section>
+</main>
+<script src="themes.js"></script><script src="shared.js"></script>
+<script>
+const {load,escape:e,money,external,detail}=monitor;
+const delta=(first,last)=>Math.round((Date.parse(last)-Date.parse(first))/86400000);
+const day=n=>n+' 天';
+const node=(r,label)=>'<p><span class="badge">'+label+'</span>'+e(r.date)+' · '+e(r.name)+' · '+money(r.amount)+' · '+external(r.url,'原文')+'</p>';
+load('data/tracking.json').then(data=>{
+  const results=data.cases.map(c=>{
+    const funds=c.fund, intent=c.nodes.find(x=>x.stage==='intent'), formal=c.nodes.find(x=>x.stage==='formal');
+    return {c,funds,intent,formal,untilIntent:delta(funds[0].date,intent.date),
+      untilFormal:delta(intent.date,formal.date),fundToFormal:delta(funds[0].date,formal.date)};
+  });
+  const between=results.map(r=>r.untilFormal).sort((a,b)=>a-b), mid=Math.floor(between.length/2);
+  const median=between.length%2?between[mid]:(between[mid-1]+between[mid])/2;
+  const cards=[['已核时间链',results.length+' 个','四川样本'],['意向到首份招标中位数',day(median),'仅本页典型项目'],
+    ['意向早于本期发行',results.filter(r=>r.untilIntent<0).length+' 个','各项目按原文顺序保留']];
+  document.getElementById('overview').innerHTML=cards.map(([k,v,n])=>'<div class="card">'+k+'<strong>'+v+'</strong><small>'+n+'</small></div>').join('');
+  document.getElementById('grid').innerHTML=results.map(({c,funds,intent,formal,untilIntent,untilFormal,fundToFormal})=>
+    '<tr><th scope="row"><a href="#'+e(c.id)+'">'+e(c.title)+'</a><small>'+e(c.basis)+'</small></th><td>'+external(funds[0].url,funds[0].date)+'</td><td>'+external(intent.url,intent.date)+'</td><td>'+external(formal.url,formal.date)+'</td><td>'+day(untilIntent)+'</td><td>'+day(untilFormal)+'</td><td>'+day(fundToFormal)+'</td></tr>').join('');
+  document.getElementById('evidence').innerHTML=results.map(({c,funds,formal})=>'<div class="evidence" id="'+e(c.id)+'"><b>'+e(c.title)+'</b> · <a href="'+e(detail(formal.url))+'">打开项目详情</a><p>'+e(c.note)+'</p>'+
+    [...funds.map(x=>[x,'专项债']),...c.nodes.map(x=>[x,x.stage==='formal'?'正式招标':'采购意向'])].sort((a,b)=>a[0].date.localeCompare(b[0].date)).map(([x,label])=>node(x,label)).join('')+'</div>').join('');
+}).catch(()=>document.getElementById('evidence').textContent='追踪数据暂未加载。');
+</script></html>

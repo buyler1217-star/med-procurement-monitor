@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>项目资金与采购进度</title>
+<link rel="stylesheet" href="report.css">
+<link rel="stylesheet" href="themes.css">
+<header><div><div><small id="project-region">项目详情</small><h1 id="project-name">正在加载</h1></div><nav><a class="fund-link" href="index.html#intent">采购看板</a><a class="fund-link" href="funding.html">资金雷达</a><a class="fund-link" href="dashboard.html">驾驶舱</a><a class="fund-link" href="tracking.html">业务追踪</a></nav></div></header>
+<main>
+<div class="cards" id="cards"></div>
+<section><h2>资金来源与拨付</h2><div id="funds"></div></section>
+<section><h2>采购进度</h2><div id="timeline"></div></section>
+</main>
+<script src="themes.js"></script><script src="shared.js"></script>
+<script>
+const {escape:e,money,external,detail,load,isSameLink,normalize,noticeKey}=monitor;
+const el=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const ref=params.get('ref')||'', fundingName=params.get('fund')||'';
+const sameName=(a,b)=>normalize(a?.name).length>=8 && normalize(a.name)===normalize(b?.name);
+function display(projects, funding, tracking, prior) {
+  const caseRows=tracking.cases.flatMap(c=>c.nodes)
+  const historical=(stage)=>caseRows.filter(x=>x.stage===stage)
+  const merge=(current,additional)=>[...new Map([...additional,...current].map(x=>[x.url,x])).values()]
+  const intents=merge(projects.items,historical('intent')), notices=merge(projects.notices,historical('formal')), funds=funding.items;
+  const records=[...intents,...notices];
+  const selectedFund=fundingName
+    ? funds.find(x=>x.url===ref&&x.name===fundingName)
+    : null;
+  const selected=records.find(x=>isSameLink(x.url,ref)||x.versions?.some(v=>isSameLink(v.url,ref)));
+  const linkedCases=tracking.cases.filter(c=>selectedFund
+    ? c.fund.some(x=>x.region===selectedFund.region&&x.name===selectedFund.name)
+    : selected && c.nodes.some(x=>isSameLink(x.url,selected.url) || x.code&&x.code===selected.code));
+  const anchor=selectedFund||selected;
+  if(!anchor){
+    el('project-name').textContent='未找到当前记录';
+    el('funds').textContent='可返回资金雷达或采购看板重新选择。';
+    return;
+  }
+  const relevant=x=>x.region===anchor.region;
+  const samePurchaser=(a,b)=>normalize(a?.buyer)&&normalize(a.buyer)===normalize(b?.buyer);
+  const sameProcurement=(a,b)=>isSameLink(a.url,b.url)||isSameLink(a.link,b.url)||
+    isSameLink(a.url,b.intent)||isSameLink(b.link,a.url)||isSameLink(b.url,a.intent)||
+    Boolean(samePurchaser(a,b)&&sameName(a,b))||(notices.includes(a)&&notices.includes(b)&&noticeKey(a)===noticeKey(b));
+  const aliases=[...(funding.projectLinks||[]),...(funding.reviewedLinks||[]).map(x=>({...x,prefix:x.name}))];
+  const aliasFor=(fund,row)=>aliases.find(a=>a.region===row.region && a.fund===fund.name &&
+    normalize(row.name).startsWith(normalize(a.prefix)));
+  const sameFundGroup=(a,b)=>a.region===b.region && a.type===b.type && a.type==='专项债' &&
+    a.city===b.city && sameName(a,b);
+  let related=selected?records.filter(x=>relevant(x)&&sameProcurement(selected,x)):
+    selectedFund.type==='专项债'?records.filter(x=>relevant(x)&&(sameName(selectedFund,x)||aliasFor(selectedFund,x))):[];
+  if(related.length)related=records.filter(x=>related.some(y=>x.region===y.region&&sameProcurement(x,y)));
+  related=merge(related,linkedCases.flatMap(c=>c.nodes))
+  const matched=funds.filter(x=>relevant(x)&&(x===selectedFund||
+    selectedFund&&sameFundGroup(selectedFund,x)||
+    x.type==='专项债' && related.some(y=>sameName(x,y)||aliasFor(x,y))));
+  const formal=related.filter(x=>notices.includes(x)).sort((a,b)=>b.date.localeCompare(a.date));
+  const early=related.filter(x=>intents.includes(x)).sort((a,b)=>b.date.localeCompare(a.date));
+  const priorRows=merge(early,formal.flatMap(r=>prior[r.url]||[])).sort((a,b)=>a.date.localeCompare(b.date))
+  const stage=formal.length?'正式招标已挂网':early.length?'采购意向已公开':'采购进度待核';
+  el('project-region').textContent=anchor.region+' · '+(anchor.buyer||anchor.city||'');
+  el('project-name').textContent=anchor.name;
+  const cards=[['采购阶段',stage],['意向预算',money([...priorRows].reverse().find(x=>typeof x.amount==='number')?.amount)],['最新正式采购预算',money(formal[0]?.amount)],
+    ['拨付状态',matched.some(x=>x.payment)?'见下方拨付凭证':'项目拨付待核']];
+  el('cards').innerHTML=cards.map(([k,v])=>'<div class="card">'+k+'<strong>'+e(v)+'</strong></div>').join('');
+  el('funds').innerHTML=matched.length?matched.map(x=>{
+    const alias=related.map(y=>aliasFor(x,y)).find(Boolean);
+    const basis=x===selectedFund?'资金原件':alias?alias.basis:'同地区项目名称匹配，采购资金归属待核';
+    return '<div class="evidence"><span class="badge">'+e(x.status)+'</span><b>'+e(x.name)+'</b> · '+money(x.amount)+
+      '<small> · '+e(x.note)+'</small><p>'+e(basis)+'。'+external(x.url,'资金原文')+
+      (x.attachment?' · '+external(x.attachment,'分配表'):'')+'</p><small>项目拨付 '+e(x.payment||'未核到拨付或到账凭证')+
+      (x.paymentSource?' · '+external(x.paymentSource,'拨付凭证'):'')+'</small></div>';
+  }).join(''):'<p>暂无可复核的项目级资金匹配。资金来源、金额和拨付状态待核。</p>';
+  const timeline=[...formal.map(row=>[row,'正式招标采购']),...priorRows.map(row=>[row,'采购意向挂网'])].sort((a,b)=>a[0].date.localeCompare(b[0].date));
+  el('timeline').innerHTML=timeline.length?timeline.map(([row,label])=>
+    '<div class="evidence"><span class="badge">'+label+'</span><b>'+e(row.name)+'</b> · '+e(row.date)+' · '+money(row.amount)+
+    (row.code?' <small>'+e(row.code)+'</small>':'')+'<p>'+e(row.due?'投标截止 '+row.due:row.plan?'预计采购 '+row.plan:'')+
+    ' '+external(row.url,'原公告')+(row.changeUrl?' · '+external(row.changeUrl,'更正公告'):'')+
+    (row!==selected&&records.some(x=>x.url===row.url)?' · <a href="'+e(detail(row.url))+'">采购详情</a>':'')+'</p>'+
+    (row.lots||[]).map(([code,name,value])=>'<small>'+e(code)+' '+e(name)+' · '+money(value)+'</small><br>').join('')+'</div>'
+  ).join(''):'<p>当前采购台账未匹配到相关意向或正式招标。</p>';
+}
+Promise.all([load('data/projects.json'),load('data/funding.json'),load('data/tracking.json'),load('data/prior_intents.json')]).then(data=>display(...data))
+  .catch(()=>el('project-name').textContent='项目数据未加载，请刷新。');
+</script>
+</html>

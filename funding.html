@@ -7,27 +7,29 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#15343f;font:14px/1.6 system-ui,sans-serif}main,header>div{width:min(1240px,94%);margin:auto}header{background:#123440;color:white;border-top:4px solid #2fc1ac;padding:28px 0 34px}header h1{margin:0;font-size:clamp(25px,4vw,36px)}header small{color:#c0d8df}header>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#00756d;text-underline-offset:3px}header a{color:#dcfffc}section,details,.metrics>div{border:1px solid #dbe4e7;background:white;border-radius:10px}section,details{padding:16px;margin:15px 0}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0;color:#465e6a}small{color:#58717b}header small{color:#c1d9dc}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:15px 0}.metrics>div{padding:13px 16px}.metrics strong{display:block;font-size:25px}label{display:block;color:#4f6570}select,input,button{background:white;color:inherit;border:1px solid #cdd9dd;border-radius:5px;padding:8px;font:inherit}button,select{cursor:pointer}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.controls input{width:100%}.search{flex:1;min-width:170px}.table{overflow:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px;border-bottom:1px solid #e1e8eb;vertical-align:top}th{background:#edf3f4;white-space:nowrap}td:nth-child(4){white-space:nowrap}td small{display:block}.paging{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:12px}button:disabled{opacity:.4;cursor:default}summary{cursor:pointer}li{margin:5px 0}[data-theme=portal] header small{color:#445e75}
 </style>
-<header><div><div><small>四川 · 重庆 · 云南</small><h1>医疗资金雷达</h1></div><nav><a class="fund-link" href="./#intent">返回采购看板 ↗</a></nav></div></header>
+<header><div><div><small>四川 · 重庆 · 云南</small><h1>医疗资金雷达</h1></div><nav><a class="fund-link" href="dashboard.html">区域驾驶舱 ↗</a> <a class="fund-link" href="index.html#intent">返回采购看板 ↗</a></nav></div></header>
 <main>
 <div class="metrics" id="metrics"></div>
 <section><h2>资金项目与预算指标</h2><p id="range"></p>
 <div class="controls">
 <label>时间<select id="window"><option value="past">过去一年</option><option value="future">未来一年 · 已披露</option><option value="all">两年窗口</option></select></label>
 <label>地区<select id="region"><option value="">全部</option><option>四川</option><option>重庆</option><option>云南</option></select></label>
-<label>资金类型<select id="type"><option value="">全部</option><option>专项债</option><option>专项资金</option></select></label>
+<label>资金类型<select id="type"><option value="">全部</option><option>专项债</option><option>专项资金</option><option>发行计划</option></select></label>
 <label>方向<select id="digital"><option value="">全部</option><option value="1">医疗数字化</option></select></label>
 <label class="search">搜索<input id="search" placeholder="项目、城市、资金用途"></label></div>
-<div class="table"><table><thead><tr><th>项目 / 资金用途</th><th>地区</th><th>状态 / 日期</th><th>金额 · 万元</th><th>来源</th></tr></thead><tbody id="records"></tbody></table></div>
+<div class="table"><table><thead><tr><th>项目 / 资金用途</th><th>地区</th><th>状态 / 日期</th><th>金额</th><th>来源</th></tr></thead><tbody id="records"></tbody></table></div>
 <div class="paging"><button type="button" id="prev">上一页</button><span id="page"></span><button type="button" id="next">下一页</button></div>
 </section>
 <section><h2>地区分析与业务跟踪</h2><div id="analysis"></div></section>
+<details id="issues"><summary>重庆、云南债券期次与核查状态</summary><p>分批披露覆盖重庆第 1—41 期及第 31 期续发、云南第 1—20 期。批次目录和医疗金额核验分别标注。</p><div class="table"><table><thead><tr><th>地区</th><th>期次</th><th>披露日期</th><th>核查状态</th><th>原文</th></tr></thead><tbody id="batch"></tbody></table></div></details>
 <details><summary>每日来源扫描和待核公告</summary><p>官网栏目新增标题列为待核线索，按披露日期入列。项目及金额以人工核实的原件为准。</p><div id="scan">正在读取</div></details>
 </main>
+<script src="shared.js"></script>
 <script>
 const byId = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const link = (u,t) => /^https?:\/\//.test(u || '') ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>' : '';
-const format = n => n == null ? '待核' : n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+const {money,yuan}=monitor;
 const days = n => new Date(Date.now()+28800000+n*86400000).toISOString().slice(0,10);
 const now=days(0), past=days(-365), future=days(365);
 let records=[], page=1;
@@ -40,25 +42,26 @@ function render(){
         && (!region||x.region===region) && (!type||x.type===type) && (!digital||x.digital)
         && (x.name+x.city+x.note).toLowerCase().includes(search.toLowerCase()));
     const sum = (data, status) => data.filter(x=>x.status===status).reduce((s,x)=>s+(x.amount||0),0);
-    const stats = [['当前披露记录',rows.length,'债券按发行项目分项'],['已发行专项债',format(sum(rows,'已发行'))+' 万','仅已核分项'],['本次下达专项资金',format(sum(rows,'已下达'))+' 万','已扣除提前下达部分'],['提前下达专项资金',format(sum(rows,'提前下达'))+' 万','按预算年度归入未来窗口']];
+    const stats = [['当前披露记录',rows.length,'债券按发行项目分项'],['已发行专项债',yuan(sum(rows,'已发行')),'仅已核分项'],['发行前披露的医疗分项',yuan(sum(rows,'发行前披露')),'按披露表金额'],['本次下达专项资金',yuan(sum(rows,'已下达')),'已扣除提前下达部分'],['提前下达专项资金',yuan(sum(rows,'提前下达')),'按预算年度归入未来窗口']];
     byId('metrics').innerHTML=stats.map(([k,v,n])=>'<div>'+k+'<strong>'+v+'</strong><small>'+n+'</small></div>').join('');
     byId('range').textContent='回看 '+past+' 至 '+now+'，前瞻至 '+future+'。预算指标按年度展示。前瞻覆盖已公开年度安排，具体执行日期待核。';
-    byId('records').innerHTML=rows.slice((page-1)*20,page*20).map(x=>'<tr><td><b>'+esc(x.name)+'</b><small>'+esc(x.note)+'</small></td><td>'+esc(x.region)+'<small>'+esc(x.city)+'</small></td><td>'+esc(x.status)+'<small>'+x.year+' 年度 · '+esc(x.date)+'</small></td><td>'+format(x.amount)+'</td><td>'+link(x.url,'原文')+(x.attachment?' · '+link(x.attachment,'分配表'):'')+'</td></tr>').join('') || '<tr><td colspan="5">当前条件下无已录入记录。</td></tr>';
+    byId('records').innerHTML=rows.slice((page-1)*20,page*20).map(x=>'<tr><td><b><a href="'+esc(monitor.detail(x.url)+'&fund='+encodeURIComponent(x.name))+'">'+esc(x.name)+'</a></b><small>'+esc(x.note)+'</small></td><td>'+esc(x.region)+'<small>'+esc(x.city)+'</small></td><td>'+esc(x.status)+'<small>'+x.year+' 年度 · '+esc(x.date)+'</small></td><td>'+money(x.amount)+'</td><td>'+link(x.url,'原文')+(x.attachment?' · '+link(x.attachment,'分配表'):'')+'</td></tr>').join('') || '<tr><td colspan="5">当前条件下无已录入记录。</td></tr>';
     const pages=Math.max(1,Math.ceil(rows.length/20));
     byId('page').textContent=page+' / '+pages;
     byId('prev').disabled=page<=1;
     byId('next').disabled=page>=pages;
     const narratives={
         '四川':'已核对2026年逐期清单。医共体、智慧医院项目需对照标段用途核验预算和采购阶段。',
-        '重庆':'已找到医院续建项目的预算安排，待逐笔匹配发行期次及额度。医保服务能力资金跟踪市区分配及采购公开。',
-        '云南':'已核云南四至六期披露表的7个医院项目，拟安排8.30亿元。医院建设需继续拆出信息化与设备采购范围。'
+        '重庆':'已定位第 1—41 期及续发公告。已提取部分医疗分项，其他批次继续核对项目表和发行结果。',
+        '云南':'已定位第 1—20 期批次；从部分披露表提取医院项目和拟发行金额。原始公告重号按批次保留。'
     };
-    byId('analysis').innerHTML=(region?[region]:Object.keys(narratives)).map(k=>'<p><b>'+k+'</b>　'+narratives[k]+'</p>').join('')+'<p>优抚对象医疗经费用途为医疗待遇及困难保障。2027年专项债项目级计划仍待披露核实。同期公告可通过采购看板交叉验证。 <a href="./#focus">打开重点采购</a></p>';
+    byId('analysis').innerHTML=(region?[region]:Object.keys(narratives)).map(k=>'<p><b>'+k+'</b>　'+narratives[k]+'</p>').join('')+'<p>优抚对象医疗经费用途为医疗待遇及困难保障。2027年一季度新增专项债发行计划按全领域列示。医疗分配待项目级文件。同期公告可通过采购看板交叉验证。 <a href="index.html#focus">打开重点采购</a></p>';
 }
 document.querySelectorAll('.controls select,.controls input').forEach(el=>el.addEventListener('input',()=>{page=1;render()}));
 byId('prev').onclick=()=>{page--;render()};
 byId('next').onclick=()=>{page++;render()};
 fetch('./data/funding.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+    byId('batch').innerHTML=(data.batches||[]).map(b=>'<tr><td>'+esc(b.region)+'</td><td>'+esc(b.issue)+'</td><td>'+esc(b.date)+'</td><td>'+esc(b.status)+'</td><td>'+link(b.url,'披露原文')+'</td></tr>').join('');
     records=data.items.sort((a,b)=>b.year-a.year||b.date.localeCompare(a.date)||((b.amount||0)-(a.amount||0)));
     render();
 }).catch(()=>byId('range').textContent='资金台账未加载，请刷新。');
