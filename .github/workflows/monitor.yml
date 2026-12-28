@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 22 * * *'
+    - cron: '0 16 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           python3 verify.py
           python3 weekly.py
           mkdir -p public/data
-          cp index.html funding.html dashboard.html project.html tracking.html report.css shared.js assistant.css assistant.js themes.css themes.js public/
+          cp index.html funding.html dashboard.html project.html tracking.html report.css shared.js assistant.css assistant.js themes.css themes.js gate.js public/
           cp data/{projects.json,monitor.sqlite,benchmark.csv,weekly.md,funding.json,funding_scan.json,tracking.json,prior_intents.json} public/data/
       - name: Save history
         if: github.event_name != 'push'

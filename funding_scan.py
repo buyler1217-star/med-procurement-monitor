@@ -87,8 +87,10 @@ def refresh(source):
         merged.update((row['url'],row) for row in rows)
         return label, {'status':'已读取', 'checked':now.isoformat(timespec='minutes'),
                        'rows':sorted(merged.values(),key=lambda r:r['date'],reverse=True)}
-    except Exception:
-        return label, {**previous.get(label,{}),'status':'读取异常，保留上次结果','checked':now.isoformat(timespec='minutes')}
+    except Exception as error:
+        code = getattr(error, 'returncode', None)
+        reason = {28:'来源连接超时', 22:'来源拒绝访问或返回错误', 6:'域名解析失败', 7:'来源连接失败'}.get(code, '来源接口或数据解析失败')
+        return label, {**previous.get(label,{}),'status':'读取异常，保留上次结果','reason':reason,'checked':now.isoformat(timespec='minutes')}
 
 if __name__ == '__main__':
     now = datetime.now(timezone(timedelta(hours=8)))

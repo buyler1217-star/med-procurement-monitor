@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><meta charset="utf-8"><script src="gate.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="themes.css">
 <link rel="stylesheet" href="assistant.css">
 <title>川渝滇 · 医疗信息化采购观察</title>
@@ -20,6 +20,7 @@ label{display:inline-block;font-size:12px;color:#175d68;background:#e9f3f6;borde
 <header><div><div><small>四川　/　重庆　/　云南　 ·　公共采购跟踪</small><h1>医疗信息化采购观察</h1><small id="time">正在读取数据…</small></div><nav><a class="fund-link" href="tracking.html">业务追踪 ↗</a><a class="fund-link" href="dashboard.html">区域驾驶舱 ↗</a><a class="fund-link" href="funding.html">医疗资金雷达 ↗</a><a href="https://github.com/buyler1217-star/med-procurement-monitor/blob/main/data/weekly.md">近七日清单 ↗</a>
 <a href="data/monitor.sqlite" download>SQLite 数据库 ↓</a><a href="data/benchmark.csv">周期样本 ↓</a><a href="https://github.com/buyler1217-star/med-procurement-monitor">GitHub ↗</a></nav></div></header>
 <main>
+<section id="sync-summary" aria-live="polite">正在读取同步状态…</section>
 <div class="metrics" id="stats"></div>
 <details><summary id="coverage">数据范围与来源</summary><div id="sources"></div>
 <p>按公开时间筛选，四川取 cgtb.cn 索引并链接官方公告，重庆按市政府采购网分项，云南历史为公开转载人工摘录，自动扫描仅覆盖省网首页，可能漏项。转载日可能晚于原始公开日。扫描成功也不代表全量。</p>
@@ -126,6 +127,22 @@ $('pages').innerHTML='<button '+(page<=1?'disabled':'')+' data-step="-1">上一�
 }
 function start(d){
 dataset=d;all=d.items;asof=d.updated.slice(0,10)
+const sourceStatus=Object.entries(d.status)
+const problems=sourceStatus.filter(([,v])=>v.state==='读取异常'||v.state==='返回空集')
+const localToday=new Date(Date.now()+8*3600000).toISOString().slice(0,10)
+const stale=d.updated.slice(0,10)<localToday
+const escapeStatus=s=>esc(s||'未记录')
+$('sync-summary').innerHTML='<b>同步状态</b>　最近生成 '+esc(d.updated)+'（北京时间） · 每日 00:00 自动扫描'+
+  '<p>'+sourceStatus.map(([name,v])=>esc(name)+' '+escapeStatus(v.state)+'，上次成功 '+escapeStatus(v.success)+(v.reason?'（'+esc(v.reason)+'）':'')).join('　｜　')+'</p>'+
+  '<p>'+ (stale?'首页数据并非今日生成，可能尚未运行或发布失败，请检查 Actions 运行记录。':problems.length?'采购来源存在未完成项，已保留之前的数据。':'本轮采购来源已返回结果。')+
+  ' 云南为首页抽样，不能代表完整历史。资金来源状态见下方。</p><div id="fund-sync">正在读取资金扫描状态…</div>'
+monitor.load('./data/funding_scan.json').then(data=>{
+  const entries=Object.entries(data),failed=entries.filter(([,v])=>v.status.includes('异常'))
+  $('fund-sync').innerHTML='<b>资金扫描</b>　'+entries.length+' 个来源，'+failed.length+' 个异常'+
+    (failed.length?' · '+failed.map(([k,v])=>esc(k)+'：'+esc(v.reason||'来源访问失败，请查看上次记录')).join('；'):'')+
+    '　<a href="funding.html">查看明细</a>'
+}).catch(()=>$('fund-sync').textContent='资金扫描状态读取失败，请刷新重试。')
+
 $('time').textContent='自 2026-11-01 起收录　·　最近生成 '+d.updated+' 北京时间'
 $('coverage').innerHTML='<b>数据范围与来源</b>　四川索引 / 重庆市级平台 / 云南部分收录'+(Object.values(d.status).some(x=>x.state.includes('异常'))?'　⚠ 部分扫描异常':'')
 $('sources').innerHTML=Object.entries(d.status).map(([k,v])=>'<div>'+esc(k)+' · '+esc(v.state)+(v.recovered?' · 补采':'')+'<small>最近成功 '+esc(v.success||'暂无自动记录')+'</small></div>').join('')

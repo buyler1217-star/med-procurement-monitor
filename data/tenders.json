@@ -1,4 +1,13 @@
 {
+ "http://www.yngp.com/ggmxinfo.html?bulletinid=-270c898f.1a2a6ecd27d.7cec": {
+  "amount": null,
+  "buyer": "楚雄州中医医院",
+  "date": "2026-12-28",
+  "projectName": "CXZC2026-G3-00953-CXBC-0065:楚雄州中医医院智慧医院信息化建设（护理管理信息系统）项目招标公告",
+  "region": "云南",
+  "sourceUrl": "http://www.yngp.com/ggmxinfo.html?bulletinid=-270c898f.1a2a6ecd27d.7cec",
+  "title": "CXZC2026-G3-00953-CXBC-0065:楚雄州中医医院智慧医院信息化建设（护理管理信息系统）项目招标公告"
+ },
  "https://www.ccgp-chongqing.gov.cn/#/notices/detail/1693301309601787904": {
   "amount": 156.9,
   "buyer": "重庆市医疗保障局",
@@ -1454,6 +1463,17 @@
   "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3b2d89d3-4525-45fa-8cf8-f25faec76d43&planId=8a69cdaca22c967201a243decad50a57",
   "title": "攀枝花市仁和区人民医院病理全流程信息管理系统采购项目竞争性磋商公告"
  },
+ "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3d2efe83-84ad-42d1-9644-075e451e2ec9&planId=8a69f5c2a2920e5901a2a702fbad310e": {
+  "amount": 20.33,
+  "buyer": "雅安市卫生健康委员会",
+  "code": "N5118012026000316",
+  "date": "2026-12-28",
+  "due": "2027-01-11 10:00",
+  "projectName": "四川省互联网总医院雅安分院平台运维及安全感知管理平台质保及云端情报检测服务项目采购",
+  "region": "四川",
+  "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3d2efe83-84ad-42d1-9644-075e451e2ec9&planId=8a69f5c2a2920e5901a2a702fbad310e",
+  "title": "雅安市卫生健康委员会四川省互联网总医院雅安分院平台运维及安全感知管理平台质保及云端情报检测服务项目采购竞争性磋商公告"
+ },
  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3df3c88c-9ffe-4379-bcd7-547cf8cd470e&planId=8a69f8499d892085019d8bf1a14459ac": {
   "amount": 990.0,
   "buyer": "达州市中西医结合医院",
@@ -1625,6 +1645,16 @@
   "region": "四川",
   "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4b1fe0c1-cb39-49b3-bf29-3b943440b2cd&planId=8a69d0c7a224c13801a226495d130427",
   "title": "梓潼县卫生健康局梓潼县医供体信息互联互通标准化建设项目（五期）信息化服务采购招标公告"
+ },
+ "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4b359ab2-7478-4951-9367-772c3d7b898b&planId=8a69c99ca17aafbc01a17b7bebdf4798": {
+  "amount": null,
+  "buyer": "四川省妇幼保健院",
+  "code": "N5100012026003736",
+  "date": "2026-12-28",
+  "projectName": "四川省妇幼保健院2026年核心系统运维服务(二次)采购更正公告（第一次）",
+  "region": "四川",
+  "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4b359ab2-7478-4951-9367-772c3d7b898b&planId=8a69c99ca17aafbc01a17b7bebdf4798",
+  "title": "四川省妇幼保健院2026年核心系统运维服务(二次)采购更正公告（第一次）"
  },
  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=4b87a13c-9843-4083-9b8f-62941f5b7483&planId=8a69caa8a1c2b59201a1c31cd7480cec": {
   "amount": null,
@@ -2263,6 +2293,28 @@
   "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6ce5a6aa-4df1-4b98-be21-890340118362&planId=8a69cad0a1f0f85101a1f298f9ce57cd",
   "title": "德阳市医疗保障局医保大数据应用监管试点提质扩面购买服务竞争性磋商公告"
  },
+ "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6d833c3d-158c-4628-9150-508641b8652c&planId=8a69d0d4a22c978601a2346e422f4fbe": {
+  "amount": 50.7,
+  "buyer": "泸县中医医院",
+  "code": "N5105212026000283",
+  "date": "2026-12-28",
+  "due": "2027-01-18 10:00",
+  "projectName": "商用密码安全设备一批",
+  "region": "四川",
+  "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6d833c3d-158c-4628-9150-508641b8652c&planId=8a69d0d4a22c978601a2346e422f4fbe",
+  "title": "泸县中医医院商用密码安全设备一批招标公告"
+ },
+ "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6e1544bd-2bed-4b6c-9f16-2043ddfe39ff&planId=8a69c5f6a2a83ca301a2aadf43070caa": {
+  "amount": 80.0,
+  "buyer": "达州市通川区人民医院",
+  "code": "N5117022026000131",
+  "date": "2026-12-28",
+  "due": "2027-01-08 10:00",
+  "projectName": "信息系统核心业务运维服务采购项目",
+  "region": "四川",
+  "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6e1544bd-2bed-4b6c-9f16-2043ddfe39ff&planId=8a69c5f6a2a83ca301a2aadf43070caa",
+  "title": "达州市通川区人民医院信息系统核心业务运维服务采购项目竞争性磋商公告"
+ },
  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=70c10d26-6f36-431c-aedf-35f31d7705a0&planId=8a69cae9a20ade4201a20b266d9d08db": {
   "amount": null,
   "buyer": "隆昌市人民医院",
@@ -2587,6 +2639,17 @@
   "region": "四川",
   "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=83bc8b49-14ab-4647-b325-88c1b85c084d&planId=8a69d0d4a22c978601a23f0bb64a0521",
   "title": "三台县人民医院2026年第四批信息化项目招标公告"
+ },
+ "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=842dc7aa-232f-4faf-8466-f6c6f2a609c0&planId=8a69c24ea20ffa5f01a21050d6af0ba7": {
+  "amount": 46.5,
+  "buyer": "成都市青白江区人民医院",
+  "code": "N5101132026000208",
+  "date": "2026-12-28",
+  "due": "2027-01-19 10:00",
+  "projectName": "信息机房维保服务(二次)",
+  "region": "四川",
+  "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=842dc7aa-232f-4faf-8466-f6c6f2a609c0&planId=8a69c24ea20ffa5f01a21050d6af0ba7",
+  "title": "成都市青白江区人民医院信息机房维保服务(二次)招标公告"
  },
  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=84b6bf80-2dc7-4e34-9f05-da0408a433d6&planId=8a69cd3aa19ea82c01a1a0a94e35759f": {
   "amount": null,
@@ -2948,6 +3011,17 @@
   "region": "四川",
   "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=a00ca759-55c1-4e09-bbb3-a3e16d2d904d&planId=8a69d031a1756be701a176ecc0494cb6",
   "title": "峨边彝族自治县人民医院峨边彝族自治县紧密型县域医共体信息化建设项目采购更正公告（第二次）"
+ },
+ "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=a0b928d3-97db-475d-9c08-c22b8932f016&planId=8a69d88ba292126e01a2a72246514713": {
+  "amount": 600.0,
+  "buyer": "德阳市第二人民医院",
+  "code": "N5106012026000456",
+  "date": "2026-12-28",
+  "due": "2027-01-20 14:30",
+  "projectName": "智慧医院信息化建设服务",
+  "region": "四川",
+  "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=a0b928d3-97db-475d-9c08-c22b8932f016&planId=8a69d88ba292126e01a2a72246514713",
+  "title": "德阳市第二人民医院智慧医院信息化建设服务招标公告"
  },
  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=a10e82ed-0ba2-45d8-9994-ce2c713649a2&planId=8a69d3509ef6d09e019ef8292c4338de": {
   "amount": 1.8,
@@ -4415,6 +4489,17 @@
   "region": "四川",
   "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=fa8028e7-ae7a-4a33-b26a-c9b60e034234&planId=8a69cd3aa19ea82c01a1a006536b3bde",
   "title": "成都市青羊区妇幼保健计划生育服务中心（成都市青羊区妇幼保健院）特色重点专科医疗设备与信息管理系统采购项目（医疗设备）招标公告"
+ },
+ "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=faaaa21b-05f4-40b7-b8dd-af4cc5e54876&planId=8a69c5f6a2a83ca301a2ac2c46e451b4": {
+  "amount": 43.98,
+  "buyer": "成都市武侯区机投桥社区卫生服务中心",
+  "code": "N5101072026000358",
+  "date": "2026-12-28",
+  "due": "2027-01-19 10:30",
+  "projectName": "提档升级项目信息化设备及服务项目（二次）",
+  "region": "四川",
+  "sourceUrl": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=faaaa21b-05f4-40b7-b8dd-af4cc5e54876&planId=8a69c5f6a2a83ca301a2ac2c46e451b4",
+  "title": "成都市武侯区机投桥社区卫生服务中心提档升级项目信息化设备及服务项目（二次）招标公告"
  },
  "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=fad488a7-c6a8-4738-9634-7d8a1ad447d2&planId=8a69c98ba165fff101a166c8e7173415": {
   "amount": 120.65,

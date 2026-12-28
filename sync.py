@@ -147,15 +147,17 @@ for area,reader,ann in [('四川',si,sf),('重庆',ci,cf),('云南',lambda d:ynr
                     tenders[item['sourceUrl']]['region']=area
                 n+=1
             if not n and area!='云南':
-                status[name]={'success':last,'state':'返回空集'}
+                status[name]={'success':last,'state':'返回空集','reason':'本次检索返回空集，可能无新增或来源异常'}
                 continue
             status[name]={'success':stamp,'state':'首页抽样' if area=='云南' else '检索成功','read':n}
             if repair:status[name]['recovered']=True
             print(name,n,flush=True)
-        except Exception:
+        except Exception as error:
             if cache:raise
             traceback.print_exc()
-            status[name]={'success':last,'state':'读取异常'}
+            code = getattr(error, 'returncode', None)
+            reason = {28:'来源连接超时', 22:'来源拒绝访问或返回错误', 6:'域名解析失败', 7:'来源连接失败'}.get(code, '来源接口或数据解析失败')
+            status[name]={'success':last,'state':'读取异常','reason':reason}
             print('::warning::'+name+'读取异常，保留历史数据')
 posts={a:index([t for t in tenders.values() if t['region']==a]) for a in ['四川','重庆','云南']}
 if not records:raise ValueError('No records')
