@@ -4397,44 +4397,44 @@
  ],
  "notices": [
   {
-   "amount": 46.5,
-   "buyer": "成都市青白江区人民医院",
+   "amount": null,
+   "buyer": "楚雄州中医医院",
    "change": "",
    "changeUrl": "",
    "city": "",
-   "code": "N5101132026000208",
+   "code": "",
    "date": "2026-12-28",
-   "due": "2027-01-19 10:00",
+   "due": "",
    "intent": "",
    "lots": [],
    "method": "招标",
-   "name": "信息机房维保服务(二次)",
+   "name": "CXZC2026-G3-00953-CXBC-0065:楚雄州中医医院智慧医院信息化建设（护理管理信息系统）项目招标公告",
    "proof": "",
-   "region": "四川",
-   "repeat": true,
+   "region": "云南",
+   "repeat": false,
    "revised": false,
-   "tag": "运维与技术服务",
-   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=842dc7aa-232f-4faf-8466-f6c6f2a609c0&planId=8a69c24ea20ffa5f01a21050d6af0ba7"
+   "tag": "临床与智慧医院",
+   "url": "http://www.yngp.com/ggmxinfo.html?bulletinid=-270c898f.1a2a6ecd27d.7cec"
   },
   {
-   "amount": 80.0,
-   "buyer": "达州市通川区人民医院",
+   "amount": 20.33,
+   "buyer": "雅安市卫生健康委员会",
    "change": "",
    "changeUrl": "",
    "city": "",
-   "code": "N5117022026000131",
+   "code": "N5118012026000316",
    "date": "2026-12-28",
-   "due": "2027-01-08 10:00",
-   "intent": "",
+   "due": "2027-01-11 10:00",
+   "intent": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=13a02170-fe01-4f5e-bd3d-49497d434292",
    "lots": [],
    "method": "竞争性磋商",
-   "name": "信息系统核心业务运维服务采购项目",
+   "name": "四川省互联网总医院雅安分院平台运维及安全感知管理平台质保及云端情报检测服务项目采购",
    "proof": "",
    "region": "四川",
    "repeat": false,
    "revised": false,
    "tag": "运维与技术服务",
-   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6e1544bd-2bed-4b6c-9f16-2043ddfe39ff&planId=8a69c5f6a2a83ca301a2aadf43070caa"
+   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3d2efe83-84ad-42d1-9644-075e451e2ec9&planId=8a69f5c2a2920e5901a2a702fbad310e"
   },
   {
    "amount": 50.7,
@@ -4457,24 +4457,44 @@
    "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6d833c3d-158c-4628-9150-508641b8652c&planId=8a69d0d4a22c978601a2346e422f4fbe"
   },
   {
-   "amount": 20.33,
-   "buyer": "雅安市卫生健康委员会",
+   "amount": 80.0,
+   "buyer": "达州市通川区人民医院",
    "change": "",
    "changeUrl": "",
    "city": "",
-   "code": "N5118012026000316",
+   "code": "N5117022026000131",
    "date": "2026-12-28",
-   "due": "2027-01-11 10:00",
-   "intent": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=13a02170-fe01-4f5e-bd3d-49497d434292",
+   "due": "2027-01-08 10:00",
+   "intent": "",
    "lots": [],
    "method": "竞争性磋商",
-   "name": "四川省互联网总医院雅安分院平台运维及安全感知管理平台质保及云端情报检测服务项目采购",
+   "name": "信息系统核心业务运维服务采购项目",
    "proof": "",
    "region": "四川",
    "repeat": false,
    "revised": false,
    "tag": "运维与技术服务",
-   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3d2efe83-84ad-42d1-9644-075e451e2ec9&planId=8a69f5c2a2920e5901a2a702fbad310e"
+   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=6e1544bd-2bed-4b6c-9f16-2043ddfe39ff&planId=8a69c5f6a2a83ca301a2aadf43070caa"
+  },
+  {
+   "amount": 46.5,
+   "buyer": "成都市青白江区人民医院",
+   "change": "",
+   "changeUrl": "",
+   "city": "",
+   "code": "N5101132026000208",
+   "date": "2026-12-28",
+   "due": "2027-01-19 10:00",
+   "intent": "",
+   "lots": [],
+   "method": "招标",
+   "name": "信息机房维保服务(二次)",
+   "proof": "",
+   "region": "四川",
+   "repeat": true,
+   "revised": false,
+   "tag": "运维与技术服务",
+   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=842dc7aa-232f-4faf-8466-f6c6f2a609c0&planId=8a69c24ea20ffa5f01a21050d6af0ba7"
   },
   {
    "amount": 600.0,
@@ -4515,26 +4535,6 @@
    "revised": false,
    "tag": "软件与数据",
    "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=faaaa21b-05f4-40b7-b8dd-af4cc5e54876&planId=8a69c5f6a2a83ca301a2ac2c46e451b4"
-  },
-  {
-   "amount": null,
-   "buyer": "楚雄州中医医院",
-   "change": "",
-   "changeUrl": "",
-   "city": "",
-   "code": "",
-   "date": "2026-12-28",
-   "due": "",
-   "intent": "",
-   "lots": [],
-   "method": "招标",
-   "name": "CXZC2026-G3-00953-CXBC-0065:楚雄州中医医院智慧医院信息化建设（护理管理信息系统）项目招标公告",
-   "proof": "",
-   "region": "云南",
-   "repeat": false,
-   "revised": false,
-   "tag": "临床与智慧医院",
-   "url": "http://www.yngp.com/ggmxinfo.html?bulletinid=-270c898f.1a2a6ecd27d.7cec"
   },
   {
    "amount": 57.8,
@@ -11209,35 +11209,35 @@
  ],
  "status": {
   "云南公告": {
-   "read": 1,
-   "state": "首页抽样",
+   "reason": "来源拒绝访问或返回错误",
+   "state": "读取异常",
    "success": "2026-12-28 19:19"
   },
   "云南意向": {
-   "read": 4,
-   "state": "首页抽样",
+   "reason": "来源拒绝访问或返回错误",
+   "state": "读取异常",
    "success": "2026-12-28 19:19"
   },
   "四川公告": {
    "read": 453,
    "state": "检索成功",
-   "success": "2026-12-28 19:19"
+   "success": "2026-12-29 08:34"
   },
   "四川意向": {
    "read": 13,
    "state": "检索成功",
-   "success": "2026-12-28 19:19"
+   "success": "2026-12-29 08:34"
   },
   "重庆公告": {
-   "read": 78,
-   "state": "检索成功",
+   "reason": "来源连接超时",
+   "state": "读取异常",
    "success": "2026-12-28 19:19"
   },
   "重庆意向": {
-   "read": 6,
-   "state": "检索成功",
+   "reason": "来源连接超时",
+   "state": "读取异常",
    "success": "2026-12-28 19:19"
   }
  },
- "updated": "2026-12-28 19:19"
+ "updated": "2026-12-29 08:34"
 }
