@@ -1,11 +1,11 @@
 # 川渝滇医疗信息化采购滚动七日清单
 
-2026-12-26 至 2027-01-01，以北京时间 2027-01-01 05:47 生成的快照为准。按公告日期选取，非本周入库数。
+2026-12-27 至 2027-01-02，以北京时间 2027-01-02 06:03 生成的快照为准。按公告日期选取，非本周入库数。
 
 - 云南公告　读取异常　最近成功 2026-12-29 11:07
 - 云南意向　读取异常　最近成功 2026-12-29 11:07
-- 四川公告　检索成功　最近成功 2027-01-01 05:47
-- 四川意向　检索成功　最近成功 2027-01-01 05:47
+- 四川公告　检索成功　最近成功 2027-01-02 06:03
+- 四川意向　检索成功　最近成功 2027-01-02 06:03
 - 重庆公告　读取异常　最近成功 2026-12-29 11:07
 - 重庆意向　读取异常　最近成功 2026-12-29 11:07
 
@@ -42,13 +42,13 @@
 
 ## 正式采购公告（含重招）（32）
 
+- 2026-12-31 · 四川 · 眉山市医疗保障局 · 医保信息系统设备运维服务 · N5114012026000374 · 40.08 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=05ad51b8-146e-435a-8be7-4e574e7e6480&planId=8a69d00ba2a8375601a2abfa63173f01)
 - 2026-12-31 · 四川 · 泸州市中医医院 · 移动护理系统项目 · N5105012026000625 · 95.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=1c3a9b96-7557-4f90-9f2f-e5dd1bb9c29c&planId=8a69d876a268559701a279213fa5040d)
 - 2026-12-31 · 四川 · 宣汉县人民医院（宣汉县精神病医院） · 宣汉县人民医院2024年高质量发展示范项目医共体影像诊断阅片系统建设采购项目 · N5117222026000184 · 160.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=2eac1ab1-ba9d-4bc1-b5b5-e7f0762b4fc9&planId=8a69d00ba2a8375601a2ab4e52db2b1a)
-- 2026-12-31 · 四川 · 邻水县中医医院 · 网络安全设备一批 · N5116232026000287 · 176.6 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=ce4de485-cafa-4b49-a22b-b6429f5e3f06&planId=8a69c5f6a2a83ca301a2c1126adc3818)
-- 2026-12-31 · 四川 · 四川省中西医结合医院 · 信息化建设软件开发服务(二次) · N5100012026003904 · 109.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3a0cf713-2927-418d-8bec-cba9441eb2c4&planId=8a69cd1fa189fd1c01a18af0a6213ce7)
 - 2026-12-31 · 四川 · 泸州市精神病医院 · 商用密码改造设备项目 · N5105012026000637 · 120.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=399e360c-d4ea-4fbc-950a-7704fc632ef7&planId=8a69d19ea2920f0e01a2a6f8c3563a7b)
+- 2026-12-31 · 四川 · 四川省中西医结合医院 · 信息化建设软件开发服务(二次) · N5100012026003904 · 109.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3a0cf713-2927-418d-8bec-cba9441eb2c4&planId=8a69cd1fa189fd1c01a18af0a6213ce7)
 - 2026-12-31 · 四川 · 四川省骨科医院 · 基层中医馆健康信息平台、专项资金绩效管理平台等系统维保(二次) · N5100012026004215 · 3.5 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=a585b8f2-05c0-43e2-8a12-df4c34297f6f&planId=8a69cdaca22c967201a2402fde246162)
-- 2026-12-31 · 四川 · 眉山市医疗保障局 · 医保信息系统设备运维服务 · N5114012026000374 · 40.08 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=05ad51b8-146e-435a-8be7-4e574e7e6480&planId=8a69d00ba2a8375601a2abfa63173f01)
+- 2026-12-31 · 四川 · 邻水县中医医院 · 网络安全设备一批 · N5116232026000287 · 176.6 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=ce4de485-cafa-4b49-a22b-b6429f5e3f06&planId=8a69c5f6a2a83ca301a2c1126adc3818)
 - 2026-12-30 · 四川 · 简阳市第四人民医院 · 新院区机房设备平移升级采购项目 · N5101852026000271 · 350.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=082ff45e-c41e-4016-93a6-9454822de393&planId=8a69c5d9a249811201a254b0c29e6715)
 - 2026-12-30 · 四川 · 内江市第一人民医院 · 2026年医氧系统设备及配套维保项目(二次) · N5110012026000267 · 40.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=0b6003c7-a506-4e4c-8327-968ea621fd23&planId=8a69c984a160ec2501a161180b6a01ba)
 - 2026-12-30 · 四川 · 绵阳市安州区卫生健康局 · 绵阳市安州区人民医院新型智慧医疗大健康管理中心项目附属配套医疗设备采购项目（第四批） · N5107052026000181 · 1216.0 万 [公告](https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=122551b5-a530-4fbe-89eb-9cb8811ebdd8&planId=8a69ca36a2a835af01a2ab205ad61de4)

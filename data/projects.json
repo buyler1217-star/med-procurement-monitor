@@ -4558,6 +4558,26 @@
  ],
  "notices": [
   {
+   "amount": 40.08,
+   "buyer": "眉山市医疗保障局",
+   "change": "",
+   "changeUrl": "",
+   "city": "",
+   "code": "N5114012026000374",
+   "date": "2026-12-31",
+   "due": "2027-01-14 09:30",
+   "intent": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=29df1a01-0e22-4b33-947f-c52a0e57119e",
+   "lots": [],
+   "method": "竞争性磋商",
+   "name": "医保信息系统设备运维服务",
+   "proof": "",
+   "region": "四川",
+   "repeat": false,
+   "revised": false,
+   "tag": "运维与技术服务",
+   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=05ad51b8-146e-435a-8be7-4e574e7e6480&planId=8a69d00ba2a8375601a2abfa63173f01"
+  },
+  {
    "amount": 95.0,
    "buyer": "泸州市中医医院",
    "change": "",
@@ -4598,24 +4618,24 @@
    "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=2eac1ab1-ba9d-4bc1-b5b5-e7f0762b4fc9&planId=8a69d00ba2a8375601a2ab4e52db2b1a"
   },
   {
-   "amount": 176.6,
-   "buyer": "邻水县中医医院",
+   "amount": 120.0,
+   "buyer": "泸州市精神病医院",
    "change": "",
    "changeUrl": "",
    "city": "",
-   "code": "N5116232026000287",
+   "code": "N5105012026000637",
    "date": "2026-12-31",
-   "due": "2027-01-07 09:00",
+   "due": "2027-01-19 09:30",
    "intent": "",
    "lots": [],
-   "method": "询价",
-   "name": "网络安全设备一批",
+   "method": "竞争性谈判",
+   "name": "商用密码改造设备项目",
    "proof": "",
    "region": "四川",
    "repeat": false,
    "revised": false,
    "tag": "安全与合规",
-   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=ce4de485-cafa-4b49-a22b-b6429f5e3f06&planId=8a69c5f6a2a83ca301a2c1126adc3818"
+   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=399e360c-d4ea-4fbc-950a-7704fc632ef7&planId=8a69d19ea2920f0e01a2a6f8c3563a7b"
   },
   {
    "amount": 109.0,
@@ -4638,26 +4658,6 @@
    "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=3a0cf713-2927-418d-8bec-cba9441eb2c4&planId=8a69cd1fa189fd1c01a18af0a6213ce7"
   },
   {
-   "amount": 120.0,
-   "buyer": "泸州市精神病医院",
-   "change": "",
-   "changeUrl": "",
-   "city": "",
-   "code": "N5105012026000637",
-   "date": "2026-12-31",
-   "due": "2027-01-19 09:30",
-   "intent": "",
-   "lots": [],
-   "method": "竞争性谈判",
-   "name": "商用密码改造设备项目",
-   "proof": "",
-   "region": "四川",
-   "repeat": false,
-   "revised": false,
-   "tag": "安全与合规",
-   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=399e360c-d4ea-4fbc-950a-7704fc632ef7&planId=8a69d19ea2920f0e01a2a6f8c3563a7b"
-  },
-  {
    "amount": 3.5,
    "buyer": "四川省骨科医院",
    "change": "",
@@ -4678,24 +4678,24 @@
    "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=a585b8f2-05c0-43e2-8a12-df4c34297f6f&planId=8a69cdaca22c967201a2402fde246162"
   },
   {
-   "amount": 40.08,
-   "buyer": "眉山市医疗保障局",
+   "amount": 176.6,
+   "buyer": "邻水县中医医院",
    "change": "",
    "changeUrl": "",
    "city": "",
-   "code": "N5114012026000374",
+   "code": "N5116232026000287",
    "date": "2026-12-31",
-   "due": "2027-01-14 09:30",
-   "intent": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=29df1a01-0e22-4b33-947f-c52a0e57119e",
+   "due": "2027-01-07 09:00",
+   "intent": "",
    "lots": [],
-   "method": "竞争性磋商",
-   "name": "医保信息系统设备运维服务",
+   "method": "询价",
+   "name": "网络安全设备一批",
    "proof": "",
    "region": "四川",
    "repeat": false,
    "revised": false,
-   "tag": "运维与技术服务",
-   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=05ad51b8-146e-435a-8be7-4e574e7e6480&planId=8a69d00ba2a8375601a2abfa63173f01"
+   "tag": "安全与合规",
+   "url": "https://www.ccgp-sichuan.gov.cn/maincms-web/article?type=notice&id=ce4de485-cafa-4b49-a22b-b6429f5e3f06&planId=8a69c5f6a2a83ca301a2c1126adc3818"
   },
   {
    "amount": 350.0,
@@ -11880,14 +11880,14 @@
    "success": "2026-12-29 11:07"
   },
   "四川公告": {
-   "read": 507,
+   "read": 509,
    "state": "检索成功",
-   "success": "2027-01-01 05:47"
+   "success": "2027-01-02 06:03"
   },
   "四川意向": {
    "read": 11,
    "state": "检索成功",
-   "success": "2027-01-01 05:47"
+   "success": "2027-01-02 06:03"
   },
   "重庆公告": {
    "reason": "来源连接超时",
@@ -11900,5 +11900,5 @@
    "success": "2026-12-29 11:07"
   }
  },
- "updated": "2027-01-01 05:47"
+ "updated": "2027-01-02 06:03"
 }
